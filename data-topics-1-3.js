@@ -6,36 +6,37 @@ window.VERBAL_TOPICS_1_3 = [
     shortTitle: "SVA & Tenses",
     weight: "11% (6 Qs)",
     readTime: "10 min read",
-    summary: "Master core concord rules, intervening phrases, proximity rules, indefinite pronouns, quantifiers, all 12 active tenses, conditionals, and mandative subjunctive.",
+    summary: "Quick rules for subject-verb matching, all 12 active tenses, conditionals, and wish/demand verbs.",
     objectives: [
-      "Apply core concord, intervening-phrase ignoring, and Rule of Proximity for accurate Subject-Verb Agreement.",
-      "Classify indefinite pronouns, quantifiers, relative pronoun antecedents, collective nouns, and -s nouns.",
-      "Recall all 12 active tense formulas and align verbs to explicit time-anchor cues.",
-      "Execute future time-clause rules, Type 0–3 conditionals, mandative subjunctive, and unreal present triggers."
+      "Match verbs to the real subject — ignore extra words in between.",
+      "Pick the right verb for indefinite pronouns, quantifiers, and collective nouns.",
+      "Use time-clue words to pick the right tense out of all 12 active tenses.",
+      "Apply future time-clause, conditional (Type 0–3), and subjunctive rules."
     ],
     sections: [
       {
         id: "sva-rules",
-        heading: "A. Subject-Verb Agreement (SVA) Rules",
+        heading: "A. Subject-Verb Agreement (SVA) — Quick Rules",
         html: `
-          <ol class="rule-list">
-            <li><strong>Core Concord Rule:</strong> A singular subject takes a singular verb (<code>is</code>, <code>was</code>, <code>has</code>, <code>works</code>); a plural subject takes a plural verb (<code>are</code>, <code>were</code>, <code>have</code>, <code>work</code>).</li>
-            <li><strong>Intervening Phrases (Ignore for Agreement):</strong> Prepositional phrases (<code>of</code>, <code>in</code>, <code>with</code>) and additive connectors (<code>along with</code>, <code>as well as</code>, <code>together with</code>, <code>in addition to</code>, <code>accompanied by</code>, <code>except</code>, <code>besides</code>, <code>unlike</code>, <code>rather than</code>) do <strong>not</strong> make a singular subject plural. The verb agrees strictly with the <strong>first (head) subject</strong>.
+          <ul class="rule-list">
+            <li><strong>Basic Rule:</strong> One subject → singular verb (<code>is, was, has, works</code>). Many subjects → plural verb (<code>are, were, have, work</code>).</li>
+            <li><strong>Ignore Middle Words:</strong> Phrases with <code>of</code>, <code>in</code>, <code>with</code>, <code>along with</code>, <code>as well as</code>, <code>together with</code>, <code>in addition to</code>, <code>accompanied by</code>, <code>except</code>, <code>besides</code>, <code>unlike</code>, or <code>rather than</code> do <strong>not</strong> change the subject. Match the <strong>first noun</strong>.
               <div class="example-line"><span class="badge-correct">CORRECT</span> The CEO, along with her directors, <strong>attends</strong> the summit.</div>
+              <div class="example-line"><em>Easy trick:</em> Cover the phrase between commas and read the sentence straight through.</div>
             </li>
-            <li><strong>Rule of Proximity:</strong> With <code>or</code>, <code>nor</code>, <code>either...or</code>, <code>neither...nor</code>, and <code>not only...but also</code>, the verb agrees with the subject <strong>closer</strong> to the verb.
+            <li><strong>Rule of Proximity (Nearest Noun):</strong> With <code>or</code>, <code>nor</code>, <code>either...or</code>, <code>neither...nor</code>, and <code>not only...but also</code>, match the noun <strong>closest to the verb</strong>.
               <div class="example-line"><span class="badge-correct">CORRECT</span> Neither the lead nor the <strong>analysts were</strong> notified.</div>
               <div class="example-line"><span class="badge-correct">CORRECT</span> Neither the analysts nor the <strong>lead was</strong> notified.</div>
             </li>
-            <li><strong>Indefinite Pronouns:</strong></li>
-          </ol>
+            <li><strong>Indefinite Pronouns:</strong> Use this quick chart.</li>
+          </ul>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Category</th><th>Words</th><th>Verb</th></tr></thead>
+              <thead><tr><th>Group</th><th>Words</th><th>Verb</th></tr></thead>
               <tbody>
                 <tr>
                   <td><strong>Always Singular</strong></td>
-                  <td><code>each</code>, <code>every</code>, <code>one</code>, <code>either</code>, <code>neither</code>, <code>anyone</code>, <code>anybody</code>, <code>anything</code>, <code>everyone</code>, <code>everybody</code>, <code>everything</code>, <code>someone</code>, <code>somebody</code>, <code>something</code>, <code>no one</code>, <code>nobody</code>, <code>nothing</code>, <code>many a + singular noun</code></td>
+                  <td><code>each</code>, <code>every</code>, <code>one</code>, <code>either</code>, <code>neither</code>, <code>any-/every-/some-/no-</code> + <code>one/body/thing</code>, <code>many a + singular noun</code></td>
                   <td>Singular</td>
                 </tr>
                 <tr>
@@ -44,100 +45,103 @@ window.VERBAL_TOPICS_1_3 = [
                   <td>Plural</td>
                 </tr>
                 <tr>
-                  <td><strong>Context-Dependent</strong></td>
+                  <td><strong>Check the <code>of</code> noun</strong></td>
                   <td><code>some</code>, <code>all</code>, <code>most</code>, <code>any</code>, <code>none</code>, <code>half</code>, <code>majority</code>, fractions/percentages</td>
-                  <td>Matches the noun in the <code>of</code> phrase (countable plural → plural; uncountable/singular → singular)</td>
+                  <td>Matches noun after <code>of</code></td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <ol class="rule-list" start="5">
+          <p><em>Easy trick:</em> After <code>each of / one of</code>, replace the subject with <strong>he/she</strong> — the verb matches instantly.</p>
+          <ul class="rule-list">
             <li><strong>Quantifiers:</strong>
               <ul>
-                <li><strong>A number of</strong> + plural noun + <strong>plural verb</strong> (means "several/many").</li>
-                <li><strong>The number of</strong> + plural noun + <strong>singular verb</strong> (refers to one numerical count).</li>
-                <li><strong>More than one</strong> + singular noun + <strong>singular verb</strong> (<em>More than one issue was reported.</em>).</li>
-                <li>Amounts, distances, periods, and weights treated as a single total take a <strong>singular verb</strong> (<em>Five kilometers is a short jog.</em>).</li>
+                <li><strong>A number of</strong> + plural noun → <strong>plural verb</strong>. <em>(Remember: A = Many.)</em></li>
+                <li><strong>The number of</strong> + plural noun → <strong>singular verb</strong>. <em>(Remember: The = Total count.)</em></li>
+                <li><strong>More than one</strong> + singular noun → <strong>singular verb</strong> (<em>More than one issue was reported.</em>).</li>
+                <li>Totals of money, distance, time, or weight → <strong>singular verb</strong> (<em>Five kilometers is a short jog.</em>).</li>
               </ul>
             </li>
-            <li><strong>Relative Pronoun Antecedent (<code>who / which / that</code>):</strong>
+            <li><strong><code>who / which / that</code> Clauses:</strong>
               <ul>
-                <li><code>One of the</code> + plural noun + <code>who/that</code> → <strong>plural verb</strong> (antecedent is the plural noun).</li>
-                <li><code>The only one of the</code> + plural noun + <code>who/that</code> → <strong>singular verb</strong> (antecedent is <em>the only one</em>).</li>
+                <li><code>One of the</code> + plural noun + <code>who/that</code> → <strong>plural verb</strong> (talks about the group).</li>
+                <li><code>The only one of the</code> + plural noun + <code>who/that</code> → <strong>singular verb</strong> (talks about just one).</li>
               </ul>
             </li>
-            <li><strong>Collective &amp; -s Nouns:</strong>
+            <li><strong>Collective &amp; <code>-s</code> Nouns:</strong>
               <ul>
-                <li>Collective nouns (<code>team</code>, <code>committee</code>, <code>jury</code>, <code>board</code>, <code>family</code>) take a <strong>singular</strong> verb when acting as one unit, and a <strong>plural</strong> verb when members act individually.</li>
-                <li>Academic subjects, diseases, and uncountable nouns ending in <code>-s</code> (<code>mathematics</code>, <code>economics</code>, <code>physics</code>, <code>news</code>, <code>measles</code>, <code>ethics</code>, <code>politics</code>) take a <strong>singular verb</strong> when naming the field or concept.</li>
-                <li>Paired-part nouns (<code>scissors</code>, <code>trousers</code>, <code>spectacles</code>, <code>tweezers</code>) take a <strong>plural verb</strong> unless preceded by <code>a pair of</code> (then <strong>singular</strong>).</li>
+                <li>Group nouns (<code>team, committee, jury, board, family</code>): <strong>singular</strong> when acting together; <strong>plural</strong> when acting separately.</li>
+                <li>Subjects/diseases/uncountables ending in <code>-s</code> (<code>mathematics, economics, physics, news, measles, ethics, politics</code>): <strong>singular</strong>.</li>
+                <li>Two-part items (<code>scissors, trousers, spectacles, tweezers</code>): <strong>plural</strong>; with <code>a pair of</code> → <strong>singular</strong>.</li>
               </ul>
             </li>
-          </ol>
+          </ul>
         `
       },
       {
         id: "tenses-framework",
-        heading: "B. The 12 Tenses Framework (Active Voice)",
+        heading: "B. All 12 Active Tenses at a Glance",
         html: `
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Tense</th><th>Formula</th><th>Primary Usage &amp; Trigger Words</th></tr></thead>
+              <thead><tr><th>Tense</th><th>Formula</th><th>When to Use + Clue Words</th></tr></thead>
               <tbody>
-                <tr><td><strong>Simple Present</strong></td><td><code>S + V1 (s/es)</code></td><td>Habits, universal truths, schedules (<code>always</code>, <code>usually</code>, <code>consistently</code>, <code>every day</code>)</td></tr>
-                <tr><td><strong>Present Continuous</strong></td><td><code>S + is/am/are + V-ing</code></td><td>Action happening now or temporary trend (<code>right now</code>, <code>at present</code>, <code>currently</code>)</td></tr>
-                <tr><td><strong>Present Perfect</strong></td><td><code>S + has/have + V3</code></td><td>Past action with present relevance or continuing state (<code>already</code>, <code>yet</code>, <code>just</code>, <code>ever</code>, <code>never</code>, <code>since</code>, <code>for</code>)</td></tr>
-                <tr><td><strong>Present Perfect Continuous</strong></td><td><code>S + has/have + been + V-ing</code></td><td>Action started in the past and still ongoing (<code>since + point</code>, <code>for + duration</code>)</td></tr>
-                <tr><td><strong>Simple Past</strong></td><td><code>S + V2</code></td><td>Completed action at a definite past time (<code>yesterday</code>, <code>ago</code>, <code>last week</code>, <code>in 2021</code>)</td></tr>
-                <tr><td><strong>Past Continuous</strong></td><td><code>S + was/were + V-ing</code></td><td>Ongoing past action, often interrupted by Simple Past (<code>while</code>, <code>as</code>)</td></tr>
-                <tr><td><strong>Past Perfect</strong></td><td><code>S + had + V3</code></td><td>Earlier of <strong>two</strong> past actions (<code>before</code>, <code>after</code>, <code>by the time</code>, <code>already</code>, <code>until</code>)</td></tr>
-                <tr><td><strong>Past Perfect Continuous</strong></td><td><code>S + had + been + V-ing</code></td><td>Ongoing action continuing up to a past moment (<code>for two hours before...</code>)</td></tr>
-                <tr><td><strong>Simple Future</strong></td><td><code>S + will/shall + V1</code></td><td>Decisions, predictions, future facts (<code>tomorrow</code>, <code>soon</code>, <code>next month</code>)</td></tr>
-                <tr><td><strong>Future Continuous</strong></td><td><code>S + will + be + V-ing</code></td><td>Action in progress at a specific future time (<code>at 5 p.m. tomorrow</code>)</td></tr>
-                <tr><td><strong>Future Perfect</strong></td><td><code>S + will + have + V3</code></td><td>Action <strong>completed before</strong> a specific future time (<code>by tomorrow</code>, <code>by the time + V1</code>)</td></tr>
-                <tr><td><strong>Future Perfect Continuous</strong></td><td><code>S + will + have + been + V-ing</code></td><td>Duration continuing up to a future milestone (<code>by June</code>, <code>for five years</code>)</td></tr>
+                <tr><td><strong>Simple Present</strong></td><td><code>S + V1 (s/es)</code></td><td>Habits, facts, schedules (<code>always, usually, consistently, every day</code>)</td></tr>
+                <tr><td><strong>Present Continuous</strong></td><td><code>S + is/am/are + V-ing</code></td><td>Happening right now (<code>right now, at present, currently</code>)</td></tr>
+                <tr><td><strong>Present Perfect</strong></td><td><code>S + has/have + V3</code></td><td>Past action linked to now (<code>already, yet, just, ever, never, since, for</code>)</td></tr>
+                <tr><td><strong>Present Perfect Cont.</strong></td><td><code>S + has/have + been + V-ing</code></td><td>Started earlier, still going (<code>since + point, for + duration</code>)</td></tr>
+                <tr><td><strong>Simple Past</strong></td><td><code>S + V2</code></td><td>Finished at a known past time (<code>yesterday, ago, last week, in 2021</code>)</td></tr>
+                <tr><td><strong>Past Continuous</strong></td><td><code>S + was/were + V-ing</code></td><td>Ongoing past action, often cut off (<code>while, as</code>)</td></tr>
+                <tr><td><strong>Past Perfect</strong></td><td><code>S + had + V3</code></td><td>First of <strong>two</strong> past actions (<code>before, after, by the time, already, until</code>)</td></tr>
+                <tr><td><strong>Past Perfect Cont.</strong></td><td><code>S + had + been + V-ing</code></td><td>Ongoing action before a past moment (<code>for two hours before...</code>)</td></tr>
+                <tr><td><strong>Simple Future</strong></td><td><code>S + will/shall + V1</code></td><td>Plans, predictions, facts (<code>tomorrow, soon, next month</code>)</td></tr>
+                <tr><td><strong>Future Continuous</strong></td><td><code>S + will + be + V-ing</code></td><td>In progress at a future time (<code>at 5 p.m. tomorrow</code>)</td></tr>
+                <tr><td><strong>Future Perfect</strong></td><td><code>S + will + have + V3</code></td><td><strong>Done before</strong> a future time (<code>by tomorrow, by the time + V1</code>)</td></tr>
+                <tr><td><strong>Future Perfect Cont.</strong></td><td><code>S + will + have + been + V-ing</code></td><td>Duration up to a future point (<code>by June, for five years</code>)</td></tr>
               </tbody>
             </table>
           </div>
+          <p><em>Remember:</em> Spot <strong><code>by + future time</code></strong>? Think <strong>Future Perfect</strong> (<code>will have + V3</code>).</p>
         `
       },
       {
         id: "sequence-conditionals",
-        heading: "C. Sequence of Tenses, Conditionals & Subjunctive",
+        heading: "C. Time Clauses, Conditionals & Subjunctive",
         html: `
-          <ol class="rule-list">
-            <li><strong>No <code>will/would</code> in Future Time Clauses:</strong> After <code>when</code>, <code>before</code>, <code>after</code>, <code>until</code>, <code>as soon as</code>, <code>by the time</code>, and <code>unless</code> (when referring to the future), use <strong>Simple Present</strong>, not <code>will</code>.
+          <ul class="rule-list">
+            <li><strong>No <code>will</code> in Future Time Clauses:</strong> After <code>when, before, after, until, as soon as, by the time, unless</code>, use <strong>Simple Present</strong> instead of <code>will</code>.
               <div class="example-line"><span class="badge-correct">CORRECT</span> By the time the team <strong>arrives</strong>, the meeting <strong>will have started</strong>.</div>
             </li>
-            <li><strong>Conditionals:</strong>
+            <li><strong>Conditionals (<code>If</code>-clauses):</strong>
               <div class="formula-box">
-Type 0 (Facts):                 If + V1, V1
-Type 1 (Real Future):           If + V1, will + V1
-Type 2 (Unreal Present/Future): If + V2 (were for all subjects), would + V1
-Type 3 (Unreal Past):           If + had + V3, would have + V3
+Type 0 (Facts):          If + V1, V1
+Type 1 (Real Future):    If + V1, will + V1
+Type 2 (Unreal Now):     If + V2 (use "were"), would + V1
+Type 3 (Unreal Past):    If + had + V3, would have + V3
               </div>
+              <div class="example-line"><em>Easy trick:</em> Never put <code>will</code> or <code>would</code> in the <code>if</code> part.</div>
             </li>
-            <li><strong>Mandative Subjunctive:</strong> After verbs/adjectives of urgency, demand, or requirement (<code>insist</code>, <code>demand</code>, <code>recommend</code>, <code>suggest</code>, <code>require</code>, <code>imperative</code>, <code>essential</code>) + <code>that</code>, use the <strong>base form of the verb</strong> (<code>V1</code>, no <code>-s</code>, <code>be</code> instead of <code>is/are</code>).
+            <li><strong>Demand / Urgency Verbs (Subjunctive):</strong> After <code>insist, demand, recommend, suggest, require, imperative, essential</code> + <code>that</code>, use the <strong>base verb <code>V1</code></strong> (no <code>-s</code>; use <code>be</code> instead of <code>is/are</code>).
               <div class="example-line"><span class="badge-correct">CORRECT</span> It is essential that every applicant <strong>submit</strong> the ID proof before noon.</div>
             </li>
-            <li><strong>Unreal Present Triggers:</strong> <code>It is high time / It is time + subject + V2</code> (<em>It is high time we <strong>upgraded</strong> the server.</em>).</li>
-          </ol>
+            <li><strong>"It is (high) time":</strong> Always follow with <strong><code>subject + V2</code></strong> (<em>It is high time we <strong>upgraded</strong> the server.</em>).</li>
+          </ul>
         `
       }
     ],
     traps: [
-      "<strong>Proximity Illusion:</strong> Letting a plural noun inside a prepositional phrase control the verb (<em>\"The quality of the raw materials <strong>is</strong> poor\"</em>, not <em>are</em>).",
-      "<strong>Inverted Structures:</strong> In sentences starting with <code>There/Here</code> or a prepositional phrase, the true subject comes <strong>after</strong> the verb (<em>\"Along the corridor stand three marble pillars\"</em>).",
-      "<strong>Finished Past Time + Present Perfect:</strong> Pairing <code>has/have + V3</code> with definite past markers like <code>yesterday</code>, <code>last year</code>, <code>in 2020</code>, or <code>two days ago</code> (always requires Simple Past).",
-      "<strong>Since vs. For:</strong> Using <code>since</code> with durations (<em>\"since three hours\"</em> — wrong; use <code>for</code>) or <code>for</code> with starting points (<em>\"for Monday\"</em> — wrong; use <code>since</code>).",
-      "<strong>Stative Verbs in Continuous Form:</strong> Verbs of perception, possession, or mental state (<code>know</code>, <code>own</code>, <code>believe</code>, <code>resemble</code>, <code>contain</code>, <code>belong</code>) do not take <code>-ing</code> in their primary meanings.",
-      "<strong>Double <code>will</code> / Double <code>had</code>:</strong> Using <code>will</code> in both clauses of a future sentence or <code>had + V3</code> for a single isolated past event with no second past reference point."
+      "<strong>Nearby Plural Trap:</strong> Never let a plural noun inside an <code>of</code> phrase control the verb (<em>\"The quality of the materials <strong>is</strong> poor\"</em>).",
+      "<strong>Inverted Sentences:</strong> After <code>There/Here</code> or a leading place phrase, look <strong>after</strong> the verb for the real subject.",
+      "<strong>Past Date + Present Perfect:</strong> Never pair <code>has/have + V3</code> with finished past words like <code>yesterday</code>, <code>last year</code>, or <code>ago</code> — use Simple Past.",
+      "<strong>Since vs. For:</strong> Use <code>since</code> for a starting point (<em>since Monday</em>) and <code>for</code> for a time length (<em>for three hours</em>).",
+      "<strong>No <code>-ing</code> on State Verbs:</strong> Verbs like <code>know, own, believe, resemble, contain, belong</code> rarely take continuous <code>-ing</code>.",
+      "<strong>Double <code>will</code> / Extra <code>had</code>:</strong> Never use <code>will</code> in both halves of a future sentence, or <code>had + V3</code> when there is only one past event."
     ],
     shortcuts: [
-      "<strong>Bracket-and-Cross Check:</strong> Mentally bracket everything between the subject and the verb starting with <code>of</code>, <code>with</code>, <code>along with</code>, <code>as well as</code>, or <code>who/which</code> (unless the verb belongs inside the relative clause). Match the verb directly to the unbracketed noun.",
-      "<strong>2-vs-2 Option Split:</strong> When options split evenly between two singular and two plural verbs, settle number <strong>first</strong> to eliminate 50% in under 3 seconds, then check tense.",
-      "<strong>Time-Anchor Scan:</strong> Underline explicit time markers (<code>right now</code>, <code>yesterday</code>, <code>since</code>, <code>by the time</code>, <code>consistently</code>) before reading options; match the tense formula strictly to the anchor.",
-      "<strong>Relative Clause Flip:</strong> For <code>one of the [plural] who...</code>, ask <em>\"Does the sentence say <strong>the only one</strong>?\"</em> If no → plural verb; if yes → singular verb."
+      "<strong>Bracket Test:</strong> Cross out extra phrases starting with <code>of, with, along with, as well as</code> and match the verb to what's left.",
+      "<strong>2-vs-2 Split:</strong> When options have two singular and two plural verbs, decide singular vs. plural first to cut half the choices fast.",
+      "<strong>Underline Time Clues:</strong> Circle words like <code>right now, yesterday, since, by the time, consistently</code> before reading the options.",
+      "<strong>The \"Only One\" Check:</strong> For <code>one of the [plural] who...</code>, use plural unless you see the words <strong>the only</strong>."
     ],
     questions: [
       {
@@ -239,51 +243,52 @@ Type 3 (Unreal Past):           If + had + V3, would have + V3
     shortTitle: "Prepositions & Articles",
     weight: "11% (6 Qs)",
     readTime: "9 min read",
-    summary: "Master time/place/direction prepositions, high-frequency corporate fixed prepositions, zero-preposition transitive verbs, and sound-driven article rules.",
+    summary: "Quick guide to time/place prepositions, fixed pairs, zero-preposition verbs, and sound-based a/an/the rules.",
     objectives: [
-      "Differentiate prepositions of time, place, and direction accurately (at/on/in, since/for, by/until, between/among).",
-      "Recall campus-drive fixed preposition pairings and zero-preposition transitive verbs.",
-      "Apply phonetic sound rules for a/an, specificity rules for the, and Zero Article (Ø) omissions."
+      "Pick the right time/place preposition fast (at/on/in, since/for, by/until, between/among).",
+      "Memorize high-frequency fixed prepositions and verbs that take NO preposition.",
+      "Choose a/an by sound (not spelling), use 'the' for specific nouns, and drop unnecessary articles."
     ],
     sections: [
       {
         id: "prep-time-place",
-        heading: "A. Prepositions of Time, Place & Direction",
+        heading: "A. Time, Place & Direction Prepositions",
         html: `
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Preposition</th><th>Time</th><th>Place / Position</th></tr></thead>
+              <thead><tr><th>Word</th><th>Time</th><th>Place / Use</th></tr></thead>
               <tbody>
-                <tr><td><code>at</code></td><td>Exact clock times &amp; specific points (<code>at 2:00 a.m.</code>, <code>at noon</code>, <code>at night</code>)</td><td>Specific points/addresses (<code>at the desk</code>, <code>at Gate 4</code>, <code>at 12 MG Road</code>)</td></tr>
-                <tr><td><code>on</code></td><td>Days, dates, day+date (<code>on Monday</code>, <code>on July 4</code>, <code>on New Year's Day</code>)</td><td>Surfaces, lines, screens, floors (<code>on the table</code>, <code>on the 3rd floor</code>)</td></tr>
-                <tr><td><code>in</code></td><td>Months, years, seasons, centuries, long periods (<code>in May</code>, <code>in 2026</code>, <code>in summer</code>)</td><td>Enclosed spaces, cities, countries (<code>in the room</code>, <code>in Bengaluru</code>, <code>in India</code>)</td></tr>
-                <tr><td><code>since / for</code></td><td><code>since</code> = starting point (<code>since 2020</code>, <code>since Monday</code>); <code>for</code> = duration (<code>for 3 hours</code>)</td><td>—</td></tr>
-                <tr><td><code>by / until</code></td><td><code>by</code> = deadline/completion point (<code>by Friday</code>); <code>until</code> = continuation up to a point (<code>wait until 5 p.m.</code>)</td><td><code>by</code> = beside/next to</td></tr>
-                <tr><td><code>during</code></td><td>Within a named event/period (<code>during the audit</code>, <code>during summer</code>) — <strong>never</strong> with counted durations after <code>last</code></td><td>—</td></tr>
-                <tr><td><code>between / among</code></td><td>Between two specific points</td><td><code>between</code> = two entities (or distinct pairwise relationships among multiple items); <code>among</code> = collective group of 3+</td></tr>
+                <tr><td><code>at</code></td><td>Exact times (<code>at 2:00 a.m., at noon, at night</code>)</td><td>Exact points (<code>at the desk, at Gate 4</code>)</td></tr>
+                <tr><td><code>on</code></td><td>Days &amp; dates (<code>on Monday, on July 4</code>)</td><td>Surfaces &amp; floors (<code>on the table, on the 3rd floor</code>)</td></tr>
+                <tr><td><code>in</code></td><td>Months, years, seasons (<code>in May, in 2026, in summer</code>)</td><td>Inside areas, cities, countries (<code>in the room, in India</code>)</td></tr>
+                <tr><td><code>since / for</code></td><td><code>since</code> = start point; <code>for</code> = length of time</td><td>—</td></tr>
+                <tr><td><code>by / until</code></td><td><code>by</code> = deadline; <code>until</code> = keeps going up to</td><td><code>by</code> = next to</td></tr>
+                <tr><td><code>during</code></td><td>Inside a named event (<code>during the audit</code>)</td><td>Never use with counted time after <code>last</code></td></tr>
+                <tr><td><code>between / among</code></td><td>Two specific points</td><td><code>between</code> = 2 (or pairwise); <code>among</code> = group of 3+</td></tr>
                 <tr><td><code>beside / besides</code></td><td>—</td><td><code>beside</code> = next to; <code>besides</code> = in addition to</td></tr>
-                <tr><td><code>in / into</code></td><td>—</td><td><code>in</code> = static location inside; <code>into</code> = motion entering from outside to inside</td></tr>
+                <tr><td><code>in / into</code></td><td>—</td><td><code>in</code> = already inside; <code>into</code> = moving inside</td></tr>
               </tbody>
             </table>
           </div>
+          <p><em>Remember:</em> Narrow → wide pyramid: <strong>at</strong> (clock) → <strong>on</strong> (day/date) → <strong>in</strong> (month/year).</p>
         `
       },
       {
         id: "fixed-preps",
-        heading: "B. High-Frequency Fixed Prepositions (Campus-Drive Core List)",
+        heading: "B. Must-Know Fixed Prepositions",
         html: `
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Fixed Pairing</th><th>Example</th></tr></thead>
+              <thead><tr><th>Fixed Pair</th><th>Quick Example</th></tr></thead>
               <tbody>
                 <tr><td><code>abide by / comply with / adhere to</code></td><td>abide <strong>by</strong> rules; comply <strong>with</strong> norms; adhere <strong>to</strong> policy</td></tr>
                 <tr><td><code>abstain / refrain / barred / prohibited / exempt from</code></td><td>barred <strong>from</strong> bidding; exempt <strong>from</strong> tax</td></tr>
-                <tr><td><code>averse / conducive / prone / vulnerable / indifferent / prior / superior / inferior / senior to</code></td><td>averse <strong>to</strong> taking risks; superior <strong>to</strong> the old model</td></tr>
+                <tr><td><code>averse / conducive / prone / vulnerable / indifferent / prior / superior / inferior / senior to</code></td><td>averse <strong>to</strong> risks; superior <strong>to</strong> the old model</td></tr>
                 <tr><td><code>accused / guilty / convicted / capable / deprived / fond of</code></td><td>capable <strong>of</strong> scaling; deprived <strong>of</strong> access</td></tr>
                 <tr><td><code>insist / rely / depend / congratulate / focus on</code></td><td>insist <strong>on</strong> verifying; congratulate her <strong>on</strong> the win</td></tr>
-                <tr><td><code>agree with (person) / agree to (proposal) / agree on (topic/terms)</code></td><td>agree <strong>with</strong> the lead <strong>on</strong> the scope</td></tr>
-                <tr><td><code>different from</code> (standard)</td><td>different <strong>from</strong> the legacy design</td></tr>
-                <tr><td><code>die of (disease/hunger) / die from (injury/external cause)</code></td><td>die <strong>of</strong> pneumonia; die <strong>from</strong> blood loss</td></tr>
+                <tr><td><code>agree with / to / on</code></td><td><code>with</code> person · <code>to</code> proposal · <code>on</code> topic/terms</td></tr>
+                <tr><td><code>different from</code></td><td>different <strong>from</strong> the legacy design</td></tr>
+                <tr><td><code>die of / die from</code></td><td><code>of</code> disease/hunger · <code>from</code> injury/external cause</td></tr>
               </tbody>
             </table>
           </div>
@@ -291,63 +296,63 @@ Type 3 (Unreal Past):           If + had + V3, would have + V3
       },
       {
         id: "zero-prep-verbs",
-        heading: "C. Zero-Preposition Transitive Verbs (Never Add a Preposition)",
+        heading: "C. Verbs That Take NO Preposition",
         html: `
-          <p>Do <strong>not</strong> insert a preposition directly after these verbs in active use:</p>
+          <p>Never add a preposition right after these verbs in active voice:</p>
           <div class="formula-box">
-discuss (NOT discuss about) | emphasize (NOT emphasize on) | order (NOT order for)
-resemble (NOT resemble to/with) | comprise (NOT comprise of; note: "be comprised of" is passive, "consist of" takes of)
-enter [physical place] (NOT enter into the room; figurative "enter into an agreement" is valid)
-marry (NOT marry with) | attack (NOT attack on) | await (NOT await for)
-return (NOT return back) | reach (NOT reach at/to)
+discuss (not about) | emphasize (not on) | order (not for)
+resemble (not to/with) | comprise (not of; "consist of" is OK)
+enter [a place] (not into; "enter into a deal" is OK)
+marry (not with) | attack (not on) | await (not for)
+return (not back) | reach (not at/to)
           </div>
+          <p><em>Easy trick:</em> <code>discuss</code> already means "talk about" — so <em>discuss about</em> says "about" twice.</p>
         `
       },
       {
         id: "articles-framework",
-        heading: "D. Articles Framework (a, an, the, Ø Zero Article)",
+        heading: "D. Articles Made Simple (a, an, the, Ø)",
         html: `
-          <ol class="rule-list">
-            <li><strong>Indefinite Articles (<code>a</code> vs. <code>an</code>) — Governed by SOUND, Not Spelling:</strong>
+          <ul class="rule-list">
+            <li><strong><code>a</code> vs. <code>an</code> — Trust the SOUND, Not the Letter:</strong>
               <ul>
-                <li>Use <code>a</code> before a <strong>consonant sound</strong>, including silent vowel glides <code>/j/</code> ("yoo") and <code>/w/</code> ("wuh"): <code>a university</code>, <code>a European</code>, <code>a unique idea</code>, <code>a unanimous vote</code>, <code>a one-way street</code>, <code>a useful tool</code>.</li>
-                <li>Use <code>an</code> before a <strong>vowel sound</strong>, including silent <code>h</code> and vowel-sounded abbreviations: <code>an hour</code>, <code>an honest mistake</code>, <code>an heir</code>, <code>an MBA</code> (<code>/ɛm/</code>), <code>an FIR</code> (<code>/ɛf/</code>), <code>an X-ray</code> (<code>/ɛks/</code>), <code>an SQL error</code> (when pronounced "ess-cue-ell").</li>
+                <li><code>a</code> before a <strong>consonant sound</strong> (including "yoo" and "wuh"): <code>a university, a European, a unique idea, a unanimous vote, a one-way street</code>.</li>
+                <li><code>an</code> before a <strong>vowel sound</strong> (including silent <code>h</code> and letter names): <code>an hour, an honest mistake, an heir, an MBA (/em/), an FIR (/ef/), an X-ray (/eks/)</code>.</li>
               </ul>
             </li>
-            <li><strong>Definite Article (<code>the</code>) — Used For:</strong>
+            <li><strong>Use <code>the</code> For:</strong>
               <ul>
-                <li>Specific nouns already mentioned or defined by a following modifier (<code>the advice offered by the mentor</code>, <code>the compliance division of APAC</code>).</li>
-                <li>Superlatives and ordinals (<code>the rarest quality</code>, <code>the first release</code>).</li>
-                <li>Unique geographical/natural entities: oceans, seas, rivers, canals, deserts, mountain <strong>ranges</strong> (<code>the Himalayas</code>, <strong>not</strong> <code>the Mount Everest</code>), island <strong>groups</strong> (<code>the Maldives</code>).</li>
-                <li>Country names containing plural nouns or political terms (<code>the United States</code>, <code>the Netherlands</code>, <code>the Philippines</code>, <code>the United Kingdom</code>).</li>
-                <li><code>the + adjective</code> to denote an entire class (<code>the elderly</code>, <code>the unemployed</code>).</li>
-                <li>Parallel comparatives (<code>the faster the query, the better the UX</code>).</li>
-                <li>Musical instruments (<code>play the piano</code>).</li>
+                <li>A specific noun already named or defined (<code>the advice offered by the mentor</code>, <code>the compliance division of APAC</code>).</li>
+                <li>Superlatives &amp; ordinals (<code>the rarest quality, the first release</code>).</li>
+                <li>Oceans, rivers, deserts, mountain <strong>ranges</strong> (<code>the Himalayas</code>, not <code>the Mt. Everest</code>), island <strong>groups</strong> (<code>the Maldives</code>).</li>
+                <li>Countries with plural/political names (<code>the US, the UK, the Netherlands, the Philippines</code>).</li>
+                <li>Groups (<code>the elderly, the unemployed</code>), parallel comparatives (<code>the faster..., the better...</code>), and instruments (<code>play the piano</code>).</li>
               </ul>
             </li>
-            <li><strong>Zero Article (<code>Ø</code>) — Omit Articles Before:</strong>
+            <li><strong>Use NO Article (<code>Ø</code>) For:</strong>
               <ul>
-                <li>Plural countable nouns and uncountable/abstract nouns used in a <strong>general</strong> sense (<code>Honesty matters.</code>, <code>Servers require cooling.</code>).</li>
-                <li>Proper names of people, cities, continents, most single countries (<code>India</code>, <code>Japan</code>), languages (<code>English</code>), academic subjects (<code>physics</code>), sports (<code>cricket</code>), and meals (<code>dinner</code>).</li>
+                <li>General plural or abstract nouns (<code>Honesty matters.</code>, <code>Servers need cooling.</code>).</li>
+                <li>People, cities, continents, most single countries (<code>India, Japan</code>), languages, subjects, sports, and meals.</li>
               </ul>
             </li>
-          </ol>
+          </ul>
+          <p><em>Easy trick:</em> General <em>"Honesty is good"</em> = <strong>Ø</strong>. Specific <em>"<strong>The</strong> honesty she showed"</em> = <strong>the</strong>.</p>
         `
       }
     ],
     traps: [
-      "<strong>Spelling-Driven Article Choice:</strong> Writing <code>a MBA</code>, <code>a hour</code>, <code>an unique</code>, or <code>an European</code> based on the first letter instead of pronunciation.",
-      "<strong>Redundant Preposition After Transitive Verbs:</strong> <code>discussed about</code>, <code>ordered for</code>, <code>emphasized on</code>, <code>resembles with</code>, <code>entered into the hall</code>.",
-      "<strong>Swapped Compliance Pairings:</strong> Writing <code>comply to/comply by</code> (must be <code>comply with</code>) or <code>abide with</code> (must be <code>abide by</code>).",
-      "<strong>To + Base Verb vs. To + Gerund:</strong> In prepositional expressions (<code>averse to</code>, <code>look forward to</code>, <code>accustomed to</code>, <code>object to</code>, <code>committed to</code>, <code>dedicated to</code>), <code>to</code> is a <strong>preposition</strong> and takes a <strong>gerund (<code>V-ing</code>)</strong>, not <code>V1</code>.",
-      "<strong>Unmodified vs. Modified Abstract Nouns:</strong> General abstract nouns take no article (<em>\"Honesty is praised\"</em>), but once defined by a clause or <code>of</code> phrase, they <strong>require <code>the</code></strong> (<em>\"<strong>The</strong> honesty she showed was praised\"</em>).",
-      "<strong>Superlative Without <code>the</code>:</strong> Using <code>a</code> or zero article before a superlative (<code>a rarest quality</code> — wrong; must be <code>the rarest quality</code>)."
+      "<strong>Spelling Trap for a/an:</strong> Always choose by pronunciation — write <code>an MBA</code>, <code>an hour</code>, <code>a unique</code>, and <code>a European</code>.",
+      "<strong>Extra Preposition Trap:</strong> Cut redundant prepositions after <code>discussed, ordered, emphasized, resembles, entered (a room)</code>.",
+      "<strong>Compliance Mix-Up:</strong> Write <code>comply with</code> and <code>abide by</code> — never swap them.",
+      "<strong><code>to + V-ing</code> Trap:</strong> After <code>averse to, look forward to, accustomed to, object to, committed to</code>, always use a gerund (<code>V-ing</code>), not <code>V1</code>.",
+      "<strong>Specific Abstract Noun:</strong> Add <code>the</code> whenever a general abstract noun is narrowed down by a following phrase (<em>\"<strong>The</strong> honesty she showed\"</em>).",
+      "<strong>Missing <code>the</code> on Superlatives:</strong> Always put <code>the</code> before <code>-est / most</code> adjectives (<em>\"<strong>the</strong> rarest quality\"</em>)."
     ],
     shortcuts: [
-      "<strong>Phonetic Read-Aloud Test:</strong> Silently pronounce the word immediately after <code>a/an</code>. If it starts with a \"y\" (yoo) or \"w\" (wuh) sound, eliminate <code>an</code>. If an acronym starts with an \"e/a/i/o\" vowel sound (em, ef, es, en, ex, ar, el), eliminate <code>a</code>.",
-      "<strong>Definition Test for Redundancy:</strong> Replace <code>discuss</code> with \"talk about\". <em>\"Talk about about the budget\"</em> instantly exposes <code>about</code> as redundant.",
-      "<strong>Specificity Stress Test:</strong> Ask <em>\"Which exact one?\"</em> right after a noun. If the sentence immediately answers that question (via a <code>that/who/of</code> phrase or past participle like <code>offered by...</code>), lock in <code>the</code>.",
-      "<strong>Duration vs. Point Check:</strong> Countable time length (<code>three hours</code>, <code>two years</code>) after <code>last</code> or in a present perfect clause → <code>for</code>. Calendar/clock anchor (<code>January</code>, <code>9 a.m.</code>) → <code>since</code> (with perfect tense), <code>at</code> (clock), <code>on</code> (day/date), <code>in</code> (month/year)."
+      "<strong>Say-It-Aloud Test:</strong> Whisper the word right after <code>a/an</code> — \"yoo/wuh\" needs <code>a</code>, while \"em/ef/es/ex\" needs <code>an</code>.",
+      "<strong>\"Talk About\" Swap:</strong> Replace <code>discuss</code> with \"talk about\" to instantly catch redundant <code>about</code>.",
+      "<strong>\"Which One?\" Test:</strong> If the sentence tells you <em>which exact</em> noun you mean (via <code>that/who/of</code>), pick <code>the</code>.",
+      "<strong>Length vs. Point:</strong> Counted durations take <code>for</code>; start points take <code>since</code> (perfect tense); clock = <code>at</code>, day = <code>on</code>, month/year = <code>in</code>."
     ],
     questions: [
       {
@@ -459,51 +464,52 @@ return (NOT return back) | reach (NOT reach at/to)
     shortTitle: "Error Spotting",
     weight: "11% (6 Qs)",
     readTime: "10 min read",
-    summary: "Run an 8-point error audit checklist covering correlative conjunctions, dangling/misplaced modifiers, logical comparisons, redundancy kill-list, and confused word pairs.",
+    summary: "A fast 8-point checklist to catch correlative pairs, dangling modifiers, bad comparisons, extra words, and confused word pairs.",
     objectives: [
-      "Execute the 8-Point Error Audit Checklist systematically on any sentence.",
-      "Spot wrong correlative conjunction pairings and broken parallelism immediately.",
-      "Fix dangling modifiers, faulty comparisons (that of / those of), and double comparatives.",
-      "Eliminate high-frequency redundancies and distinguish confused word pairs."
+      "Run the 8-point checklist in order on any error-spotting sentence.",
+      "Catch wrong correlative pairs and mismatched parallel forms fast.",
+      "Fix dangling modifiers, unfair comparisons (that of / those of), and double comparatives.",
+      "Cut redundant phrases and pick the right word from commonly confused pairs."
     ],
     sections: [
       {
         id: "audit-checklist",
-        heading: "A. The 8-Point Error Audit Checklist (Scan in Order)",
+        heading: "A. 8-Point Error Check (Scan in Order)",
         html: `
           <ol class="rule-list">
-            <li><strong>Subject-Verb Agreement</strong> (head subject vs. modifiers, <code>neither...nor</code>, <code>one of the...who</code>).</li>
-            <li><strong>Tense &amp; Sequence</strong> (time cues, <code>by the time</code>, Past Perfect for earlier of two past events, conditionals).</li>
-            <li><strong>Pronouns &amp; Antecedents</strong> (number match, case: <code>who</code> subject vs. <code>whom</code> object, no ambiguous <code>it/they</code>).</li>
-            <li><strong>Modifiers</strong> (dangling introductory participles, misplaced adverbs like <code>only</code>, squinting modifiers).</li>
-            <li><strong>Parallelism</strong> (items in lists, comparisons, and correlative pairs must share the exact same grammatical form).</li>
-            <li><strong>Logical Comparisons</strong> (compare apples to apples using <code>that of / those of</code>; <code>fewer</code> for countable vs. <code>less</code> for uncountable; <code>-er</code> for 2 vs. <code>-est</code> for 3+).</li>
-            <li><strong>Correlative Conjunctions &amp; Idioms</strong> (exact fixed pairs below).</li>
-            <li><strong>Redundancy &amp; Conciseness</strong> (eliminate repeated meanings and wordy filler clauses).</li>
+            <li><strong>SVA:</strong> Does the verb match the real subject (ignoring middle phrases)?</li>
+            <li><strong>Tense:</strong> Do verb tenses match the time clues (e.g., <code>by the time</code>, <code>had + V3</code>)?</li>
+            <li><strong>Pronouns:</strong> Same number? Correct case (<code>who</code> = subject, <code>whom</code> = object)? Clear noun?</li>
+            <li><strong>Modifiers:</strong> Does an opening <code>-ing</code> phrase match the first noun after the comma? Is <code>only</code> next to the word it limits?</li>
+            <li><strong>Parallelism:</strong> Do items in a list or pair share the exact same form?</li>
+            <li><strong>Comparisons:</strong> Comparing like with like (<code>that of / those of</code>)? <code>fewer</code> (countable) vs. <code>less</code> (uncountable)?</li>
+            <li><strong>Fixed Pairs:</strong> Check <code>either/or</code>, <code>neither/nor</code>, <code>hardly/when</code>, <code>no sooner/than</code>.</li>
+            <li><strong>Extra Words:</strong> Cut repeated meanings and wordy filler.</li>
           </ol>
         `
       },
       {
         id: "correlative-pairs",
-        heading: "B. Exact Correlative Conjunction Pairings",
+        heading: "B. Correlative Conjunction Pairs",
         html: `
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Correct Pair</th><th>Common Wrong Pairing to Eliminate</th></tr></thead>
+              <thead><tr><th>Always Use</th><th>Never Use</th></tr></thead>
               <tbody>
                 <tr><td><code>either ... or</code></td><td><code>either ... nor</code></td></tr>
                 <tr><td><code>neither ... nor</code></td><td><code>neither ... or</code></td></tr>
-                <tr><td><code>not only ... but also</code></td><td><code>not only ... but</code> (missing parallelism/balance)</td></tr>
-                <tr><td><code>both ... and</code></td><td><code>both ... as well as</code> / <code>both ... along with</code></td></tr>
-                <tr><td><code>no sooner ... than</code></td><td><code>no sooner ... when</code> / <code>no sooner ... then</code></td></tr>
+                <tr><td><code>not only ... but also</code></td><td><code>not only ... but</code></td></tr>
+                <tr><td><code>both ... and</code></td><td><code>both ... as well as / along with</code></td></tr>
+                <tr><td><code>no sooner ... than</code></td><td><code>no sooner ... when / then</code></td></tr>
                 <tr><td><code>hardly / scarcely / barely ... when</code></td><td><code>hardly / scarcely / barely ... than</code></td></tr>
                 <tr><td><code>between ... and</code></td><td><code>between ... to</code></td></tr>
                 <tr><td><code>from ... to</code></td><td><code>from ... and</code></td></tr>
                 <tr><td><code>although / though ... yet</code> (or comma)</td><td><code>although / though ... but</code></td></tr>
-                <tr><td><code>lest ... should</code></td><td><code>lest ... should not</code> (double negative!)</td></tr>
+                <tr><td><code>lest ... should</code></td><td><code>lest ... should not</code></td></tr>
               </tbody>
             </table>
           </div>
+          <p><em>Remember:</em> No soon<strong>er</strong> ends in <code>-er</code>, so it pairs with <strong>than</strong>; <code>hardly/scarcely</code> pairs with <strong>when</strong>.</p>
         `
       },
       {
@@ -511,21 +517,23 @@ return (NOT return back) | reach (NOT reach at/to)
         heading: "C. Modifier & Comparison Rules",
         html: `
           <ul class="rule-list">
-            <li><strong>Dangling Modifier:</strong> An introductory participial phrase (<code>Reviewing the logs, ...</code>, <code>Having finished the report, ...</code>) must be immediately followed by the person/thing performing that action.</li>
-            <li><strong>Misplaced Modifier:</strong> Place limiting modifiers (<code>only</code>, <code>just</code>, <code>merely</code>, <code>almost</code>) directly before the word they modify.</li>
-            <li><strong>Faulty Comparison:</strong> Never compare an attribute (<em>the latency of System A</em>) to an entity (<em>System B</em>). Insert <code>that of</code> (singular) or <code>those of</code> (plural): <em>"The latency of System A is lower than <strong>that of</strong> System B."</em></li>
-            <li><strong>Double Comparatives / Superlatives:</strong> Never pair <code>more/most</code> with <code>-er/-est</code> (<code>more faster</code>, <code>most easiest</code>).</li>
-            <li><strong>Excluding Self in Comparisons:</strong> Use <code>other/else</code> when comparing a member against its own group (<em>"faster than <strong>any other</strong> tool in the suite"</em>).</li>
+            <li><strong>Dangling Modifier:</strong> The noun right after an opening <code>-ing</code> comma phrase must be the <strong>doer</strong> of that action.</li>
+            <li><strong>Misplaced Modifier:</strong> Put <code>only, just, merely, almost</code> right before the word they limit.</li>
+            <li><strong>Compare Like with Like:</strong> Insert <code>that of</code> (singular) or <code>those of</code> (plural) so you compare two matching things.
+              <div class="example-line"><span class="badge-correct">CORRECT</span> The latency of System A is lower than <strong>that of</strong> System B.</div>
+            </li>
+            <li><strong>No Double Comparatives:</strong> Never combine <code>more/most</code> with <code>-er/-est</code> (no <code>more faster</code>, <code>most easiest</code>).</li>
+            <li><strong>Compare Against Others:</strong> Add <code>other/else</code> when comparing one item to its own group (<em>"faster than <strong>any other</strong> tool"</em>).</li>
           </ul>
         `
       },
       {
         id: "redundancy-kill-list",
-        heading: "D. High-Frequency Redundancy Kill-List",
+        heading: "D. Redundancy Kill-List (Cut the Extra Word)",
         html: `
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Redundant (Eliminate)</th><th>Concise &amp; Correct</th></tr></thead>
+              <thead><tr><th>Wrong (Repeats Meaning)</th><th>Right (Short &amp; Clean)</th></tr></thead>
               <tbody>
                 <tr><td><code>The reason (why) ... is because</code></td><td><code>The reason ... is that</code></td></tr>
                 <tr><td><code>return back / revert back</code></td><td><code>return / revert / reply</code></td></tr>
@@ -543,32 +551,37 @@ return (NOT return back) | reach (NOT reach at/to)
       },
       {
         id: "confused-pairs",
-        heading: "E. Frequently Confused Word Pairs",
+        heading: "E. Commonly Confused Word Pairs",
         html: `
-          <ul class="rule-list">
-            <li><code>affect</code> (verb: influence) vs. <code>effect</code> (noun: result; verb: bring about).</li>
-            <li><code>ensure</code> (make certain) vs. <code>insure</code> (financial protection) vs. <code>assure</code> (reassure a person).</li>
-            <li><code>principle</code> (rule/belief) vs. <code>principal</code> (main/head of school/capital sum).</li>
-            <li><code>its</code> (possessive) vs. <code>it's</code> (contraction of <em>it is / it has</em>).</li>
-            <li><code>farther</code> (physical distance) vs. <code>further</code> (figurative/additional extent).</li>
-            <li><code>fewer</code> (countable plural nouns) vs. <code>less</code> (uncountable nouns).</li>
-          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pair</th><th>Quick Meaning</th></tr></thead>
+              <tbody>
+                <tr><td><code>affect / effect</code></td><td><code>affect</code> = verb (change); <code>effect</code> = noun (result)</td></tr>
+                <tr><td><code>ensure / insure / assure</code></td><td><code>ensure</code> = make sure; <code>insure</code> = money cover; <code>assure</code> = tell a person</td></tr>
+                <tr><td><code>principle / principal</code></td><td><code>principle</code> = rule/belief; <code>principal</code> = main/head/sum</td></tr>
+                <tr><td><code>its / it's</code></td><td><code>its</code> = belonging to it; <code>it's</code> = it is / it has</td></tr>
+                <tr><td><code>farther / further</code></td><td><code>farther</code> = physical distance; <code>further</code> = extra/more</td></tr>
+                <tr><td><code>fewer / less</code></td><td><code>fewer</code> = countable items; <code>less</code> = uncountable stuff</td></tr>
+              </tbody>
+            </table>
+          </div>
         `
       }
     ],
     traps: [
-      "<strong>Passive-Voice Dangling Modifiers:</strong> Keeping the passive clause after an active introductory <code>-ing</code> phrase (<em>\"Running the script, errors were found\"</em> — errors cannot run scripts).",
-      "<strong>Inverted Pairings:</strong> Mixing <code>Hardly... than</code> with <code>No sooner... when</code> (remember: <code>Hardly</code> takes <code>when</code>, <code>No sooner</code> takes <code>than</code>).",
-      "<strong>Asymmetric <code>Not only... but also</code>:</strong> Placing a preposition or <code>to</code> on one side of the correlative pair but not the other (<em>\"not only to upload ... but also scheduling\"</em>).",
-      "<strong>Double <code>because</code> Logic:</strong> Using <code>The reason is because</code> (redundant because <code>reason</code> already expresses causation; must be <code>The reason is that</code>).",
-      "<strong>Silent Missing <code>that of</code>:</strong> Reading a comparison too fast and missing that a noun's <em>metric</em> (salary, latency, population) is being compared directly to a <em>thing</em> (city, system, company).",
-      "<strong>Inverted Word Order After Negative Adverbs:</strong> Forgetting subject-auxiliary inversion after sentence-initial <code>Hardly</code>, <code>Scarcely</code>, <code>Never</code>, <code>Seldom</code>, <code>Not only</code>, or <code>No sooner</code> (<em>\"No sooner <strong>had he left</strong> than...\"</em>, not <em>\"No sooner he had left\"</em>)."
+      "<strong>Passive Dangling Modifier:</strong> An opening <code>-ing</code> phrase cannot sit next to a passive object that cannot do the action.",
+      "<strong>Swapped <code>hardly / no sooner</code>:</strong> Never mix them — <code>Hardly</code> takes <code>when</code>, and <code>No sooner</code> takes <code>than</code>.",
+      "<strong>Broken <code>not only...but also</code>:</strong> Both halves must start with the exact same word type (e.g., <code>to upload / to schedule</code>).",
+      "<strong><code>reason ... because</code> Trap:</strong> Replace <code>because</code> with <code>that</code> whenever you see <em>The reason ... is</em>.",
+      "<strong>Missing <code>that of</code>:</strong> Watch for a metric (latency, salary) being unfairly compared to a thing (system, company).",
+      "<strong>Missing Inversion:</strong> After sentence-initial <code>Hardly, Scarcely, Never, Seldom, Not only, No sooner</code>, flip the helper verb before the subject (<em>\"No sooner <strong>had he left</strong>...\"</em>)."
     ],
     shortcuts: [
-      "<strong>Introductory Comma Test:</strong> Whenever a sentence opens with an <code>-ing</code> or <code>-ed</code> phrase followed by a comma, ask <em>\"WHO is doing that action?\"</em> The very first noun after the comma must answer that question — if not, eliminate immediately.",
-      "<strong>2-Second Correlative Scan:</strong> Spot <code>Hardly/No sooner/Neither/Both/Not only</code> → jump straight to the partner word (<code>when/than/nor/and/but also</code>) and confirm exact match and identical word type on both sides.",
-      "<strong>Mirror Test for Comparisons:</strong> Cover the middle words (<code>is higher than</code>) and read the noun phrase on the left directly beside the noun phrase on the right. If they aren't the same <strong>category</strong> (metric vs. metric, city vs. city), <code>that of/those of</code> is missing.",
-      "<strong>Conciseness Tie-Breaker:</strong> When two Sentence Correction options are both grammatically valid, eliminate the one containing redundancies (<code>reason... because</code>, <code>revert back</code>, <code>being that</code>), wordy noun strings, or unnecessary passive voice."
+      "<strong>Who-Did-It Test:</strong> After an opening <code>-ing/-ed</code> comma phrase, make sure the very next noun actually performs that action.",
+      "<strong>2-Second Pair Check:</strong> Spot <code>Hardly/No sooner/Neither/Both/Not only</code> and jump straight to its partner word.",
+      "<strong>Mirror Test:</strong> Cover the comparison words and verify the left noun and right noun are the exact same type.",
+      "<strong>Shortest Wins:</strong> Between two grammatically correct choices, pick the cleaner, shorter one without repeated meanings."
     ],
     questions: [
       {

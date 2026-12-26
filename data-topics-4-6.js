@@ -6,27 +6,27 @@ window.VERBAL_TOPICS_4_6 = [
     shortTitle: "Synonyms & Vocabulary",
     weight: "11% (6 Qs)",
     readTime: "9 min read",
-    summary: "Decode unfamiliar words with Greek/Latin roots and prefixes, apply the 5 context-clue frameworks, and match exact semantic axes and polarity.",
+    summary: "Decode unfamiliar words fast with roots, 5 context clues, and +/- tone checks.",
     objectives: [
-      "Decode unfamiliar vocabulary using high-yield prefixes, roots, and suffixes.",
-      "Apply contrast/pivot, restatement, cause-effect, example, and tone/polarity clues.",
-      "Avoid synonym-in-antonym disguises, false friends, off-axis antonyms, and secondary-meaning traps."
+      "Break hard words into prefixes, roots, and suffixes.",
+      "Use 5 quick context clues to predict the blank before reading options.",
+      "Dodge synonym-for-antonym, false-friend, and off-axis traps."
     ],
     sections: [
       {
         id: "morpheme-table",
-        heading: "A. High-Yield Prefix, Root & Suffix Decoding Table",
+        heading: "A. High-Yield Prefixes & Roots",
         html: `
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Morpheme</th><th>Meaning</th><th>Example Words</th></tr></thead>
+              <thead><tr><th>Root / Prefix</th><th>Meaning</th><th>Examples</th></tr></thead>
               <tbody>
                 <tr><td><code>a- / an-</code></td><td>Without / not</td><td><code>apathetic</code>, <code>agnostic</code>, <code>anarchy</code>, <code>amorphous</code></td></tr>
                 <tr><td><code>in- / im- / il- / ir-</code></td><td>Not / opposite</td><td><code>incredulous</code>, <code>immutable</code>, <code>illegible</code>, <code>irrevocable</code></td></tr>
                 <tr><td><code>bene- / eu-</code></td><td>Good / well</td><td><code>benevolent</code>, <code>benign</code>, <code>eulogy</code>, <code>euphemism</code></td></tr>
-                <tr><td><code>mal- / dys-</code></td><td>Bad / evil / faulty</td><td><code>malevolent</code>, <code>malicious</code>, <code>dysfunctional</code>, <code>malinger</code></td></tr>
+                <tr><td><code>mal- / dys-</code></td><td>Bad / faulty</td><td><code>malevolent</code>, <code>malicious</code>, <code>dysfunctional</code>, <code>malinger</code></td></tr>
                 <tr><td><code>mis- / miso-</code></td><td>Hatred / wrong</td><td><code>misanthrope</code>, <code>misogynist</code>, <code>misnomer</code></td></tr>
-                <tr><td><code>phil- / philo-</code></td><td>Love / fondness</td><td><code>philanthropist</code>, <code>bibliophile</code>, <code>philistine</code> (<em>ironic exception: hostile to arts</em>)</td></tr>
+                <tr><td><code>phil- / philo-</code></td><td>Love / fondness</td><td><code>philanthropist</code>, <code>bibliophile</code> (<em>exception: <code>philistine</code> = anti-arts</em>)</td></tr>
                 <tr><td><code>luc- / lum-</code></td><td>Light / clear</td><td><code>lucid</code>, <code>elucidate</code>, <code>translucent</code>, <code>luminary</code></td></tr>
                 <tr><td><code>cred-</code></td><td>Believe / trust</td><td><code>credible</code>, <code>credulous</code>, <code>incredulous</code>, <code>discredit</code></td></tr>
                 <tr><td><code>loqu- / loc-</code></td><td>Speak</td><td><code>eloquent</code>, <code>loquacious</code>, <code>soliloquy</code>, <code>circumlocution</code></td></tr>
@@ -35,50 +35,64 @@ window.VERBAL_TOPICS_4_6 = [
                 <tr><td><code>pan- / omni-</code></td><td>All / every</td><td><code>panacea</code>, <code>pandemic</code>, <code>omnipotent</code>, <code>omniscient</code></td></tr>
                 <tr><td><code>plac-</code></td><td>Calm / please</td><td><code>placate</code>, <code>implacable</code>, <code>complacent</code>, <code>placid</code></td></tr>
                 <tr><td><code>pugn- / bell-</code></td><td>Fight / war</td><td><code>pugnacious</code>, <code>repugnant</code>, <code>belligerent</code>, <code>antebellum</code></td></tr>
-                <tr><td><code>ten- / tain-</code></td><td>Hold / maintain</td><td><code>tenacious</code>, <code>tenable</code>, <code>untenable</code>, <code>abstain</code></td></tr>
+                <tr><td><code>ten- / tain-</code></td><td>Hold / keep</td><td><code>tenacious</code>, <code>tenable</code>, <code>untenable</code>, <code>abstain</code></td></tr>
                 <tr><td><code>vac- / van-</code></td><td>Empty</td><td><code>vacuous</code>, <code>evacuate</code>, <code>vacate</code></td></tr>
               </tbody>
             </table>
+          </div>
+          <div class="callout callout-note">
+            <div class="callout-title">Easy trick: Prefix mirror</div>
+            <p style="margin:0;">Spot <code>bene-</code> (good) vs. <code>mal-</code> (bad) or <code>a-/in-</code> (not) to flip meaning in 1 second—even on words you have never seen.</p>
           </div>
         `
       },
       {
         id: "context-clues",
-        heading: "B. The 5 Context-Clue Frameworks",
+        heading: "B. The 5 Context Clues",
         html: `
-          <ol class="rule-list">
-            <li><strong>Contrast / Pivot Clue:</strong> Triggered by <code>although</code>, <code>though</code>, <code>despite</code>, <code>however</code>, <code>yet</code>, <code>whereas</code>, <code>while</code>, <code>instead of</code>, <code>rather than</code>. The blank carries the <strong>opposite</strong> tone or meaning of the anchored clause.</li>
-            <li><strong>Definition / Restatement Clue:</strong> Triggered by commas, dashes (<code>—</code>), colons (<code>:</code>), <code>that is</code>, <code>i.e.</code>, <code>in other words</code>. The sentence directly defines the target word.</li>
-            <li><strong>Cause-and-Effect Clue:</strong> Triggered by <code>because</code>, <code>since</code>, <code>therefore</code>, <code>consequently</code>, <code>thus</code>, <code>so...that</code>. Both halves align logically along the same directional polarity.</li>
-            <li><strong>Example / Illustration Clue:</strong> Triggered by <code>such as</code>, <code>for instance</code>, <code>including</code>, <code>like</code>. Infer the broader category from the listed examples.</li>
-            <li><strong>Tone / Polarity Check (<code>+</code>, <code>−</code>, <code>0</code>):</strong> Classify the blank and every option as <strong>Positive (+)</strong>, <strong>Negative (−)</strong>, or <strong>Neutral (0)</strong> before inspecting subtle nuance.</li>
-          </ol>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Clue Type</th><th>Signal Words</th><th>What to Do</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Contrast / Pivot</strong></td><td><code>although</code>, <code>despite</code>, <code>however</code>, <code>yet</code>, <code>whereas</code>, <code>rather than</code></td><td>Pick the <strong>opposite</strong> tone/meaning of the other half.</td></tr>
+                <tr><td><strong>Definition / Restatement</strong></td><td>commas, <code>—</code>, <code>:</code>, <code>that is</code>, <code>i.e.</code>, <code>in other words</code></td><td>Read the meaning directly stated next to the blank.</td></tr>
+                <tr><td><strong>Cause &amp; Effect</strong></td><td><code>because</code>, <code>since</code>, <code>therefore</code>, <code>thus</code>, <code>so...that</code></td><td>Keep both halves pointing the <strong>same</strong> direction.</td></tr>
+                <tr><td><strong>Example / List</strong></td><td><code>such as</code>, <code>for instance</code>, <code>including</code>, <code>like</code></td><td>Name the shared category of the examples.</td></tr>
+                <tr><td><strong>Tone / Polarity</strong></td><td>any emotional/evaluative word</td><td>Tag blank and options <code>+</code>, <code>−</code>, or <code>0</code> first.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-note">
+            <div class="callout-title">Remember: Predict first</div>
+            <p style="margin:0;">Cover the options, drop in a simple word of your own (like "doubtful" or "careless"), then match the closest option.</p>
+          </div>
         `
       },
       {
         id: "precision-matching",
-        heading: "C. Precision Matching Rules",
+        heading: "C. 3 Quick Matching Rules",
         html: `
           <ul class="rule-list">
-            <li><strong>Part-of-Speech Lock:</strong> A noun question demands a noun option; an adjective demands an adjective; a verb demands a verb.</li>
-            <li><strong>Same-Axis Matching (Antonyms):</strong> An antonym must negate the <strong>exact semantic axis</strong> of the word (e.g., for <code>ephemeral</code> [duration], pick <code>perpetual</code> [duration], <strong>not</strong> <code>fragile</code> [strength] or <code>indifferent</code> [emotion]).</li>
-            <li><strong>Connotation &amp; Intensity:</strong> Words with similar denotations differ in strength and tone (e.g., <code>frugal +</code> vs. <code>stingy −</code>; <code>confident +</code> vs. <code>arrogant −</code>; <code>perfunctory −</code> vs. <code>concise +</code>).</li>
+            <li><strong>Match part of speech:</strong> Noun needs noun, verb needs verb, adjective needs adjective.</li>
+            <li><strong>Match the exact axis (antonyms):</strong> Flip the <em>same</em> trait—<code>ephemeral</code> (short time) ↔ <code>perpetual</code> (long time), not <code>fragile</code> (strength).</li>
+            <li><strong>Check tone &amp; strength:</strong> Same idea can feel good or bad—<code>frugal (+)</code> vs. <code>stingy (−)</code>, <code>confident (+)</code> vs. <code>arrogant (−)</code>.</li>
           </ul>
+          <p style="margin:0.5rem 0 0;"><strong>Easy trick:</strong> If two options fit the idea, pick the one matching the sentence's exact <code>+</code>/<code>−</code> feeling and intensity.</p>
         `
       }
     ],
     traps: [
-      "<strong>Synonym-in-Antonym Disguise:</strong> Choosing the exact synonym on an antonym question because your brain latches onto the familiar association (e.g., picking <code>transient</code> as the antonym of <code>ephemeral</code>).",
-      "<strong>Look-Alike / False-Friend Words:</strong> Confusing <code>credulous</code> (gullible) with <code>credible</code> (believable), <code>complacent</code> (smugly self-satisfied) with <code>complaisant</code> (eager to please), <code>ingenuous</code> (naive/innocent) with <code>ingenious</code> (clever), or <code>mitigate</code> (lessen) with <code>militate</code> (work against).",
-      "<strong>Weak/Off-Axis Antonyms:</strong> Picking <code>indifferent</code> as the opposite of <code>benevolent</code> (indifference is absence of feeling, whereas <code>malevolent</code> is the active opposite).",
-      "<strong>Ignoring Contrast Pivots:</strong> Reading the general topic of a sentence while missing <code>Although</code>, <code>Rather than</code>, or <code>Despite</code>, causing you to pick the exact opposite polarity.",
-      "<strong>Secondary-Meaning Traps:</strong> Campus questions often test a word's formal secondary meaning (<code>pedestrian</code> = dull/unimaginative; <code>arresting</code> = striking; <code>table</code> = postpone [BrE] / present [AmE]; <code>qualified</code> = limited/conditional)."
+      "<strong>Synonym-in-antonym trap:</strong> Double-check whether the prompt asks for SAME or OPPOSITE before picking a familiar partner like <code>transient</code> for <code>ephemeral</code>.",
+      "<strong>Look-alike false friends:</strong> Don't mix up <code>credulous</code>/<code>credible</code>, <code>complacent</code>/<code>complaisant</code>, <code>ingenuous</code>/<code>ingenious</code>, or <code>mitigate</code>/<code>militate</code>.",
+      "<strong>Weak off-axis antonyms:</strong> Pick the active opposite on the same axis (<code>malevolent</code> for <code>benevolent</code>, not neutral <code>indifferent</code>).",
+      "<strong>Missed contrast pivots:</strong> Spot words like <code>Although</code>, <code>Despite</code>, and <code>Rather than</code> so you flip the polarity instead of copying it.",
+      "<strong>Secondary meanings:</strong> Watch for formal second meanings like <code>pedestrian</code> (dull), <code>arresting</code> (striking), or <code>qualified</code> (limited)."
     ],
     shortcuts: [
-      "<strong>Charge Elimination (<code>+ / −</code>):</strong> For any synonym, keep only options with the <strong>same charge</strong> as the target word; for any antonym, eliminate every option sharing the target's charge. This typically removes 2–3 options immediately.",
-      "<strong>Root-First Guess:</strong> Break unfamiliar words into prefix + root (e.g., <code>bene + vol</code> → good will; <code>mal + vol</code> → bad will) before reading options to prevent distractor anchoring.",
-      "<strong>Blank-First Prediction:</strong> In Contextual Vocabulary, cover the options, fill the blank with your own simple word (e.g., \"doubtful\" or \"careless\"), and match the option closest to your prediction.",
-      "<strong>Axis Check on Surviving Antonyms:</strong> If two negative options survive against a positive word, ask <em>\"Which one flips the <strong>exact core dimension</strong>?\"</em> (e.g., time vs. time, honesty vs. dishonesty)."
+      "<strong>Charge filter (+ / −):</strong> Keep same-sign options for synonyms and opposite-sign options for antonyms to cut 2–3 choices instantly.",
+      "<strong>Root-first guess:</strong> Split hard words into prefix + root (<code>bene + vol</code> = good will) before looking at distractors.",
+      "<strong>Blank-first prediction:</strong> Fill the blank with your own plain English word first, then match the option closest to it.",
+      "<strong>Exact-axis tie-breaker:</strong> Between two surviving antonyms, pick the one that flips the core dimension (time vs. time, honesty vs. dishonesty)."
     ],
     questions: [
       {
@@ -180,54 +194,62 @@ window.VERBAL_TOPICS_4_6 = [
     shortTitle: "Idioms & One-Word",
     weight: "11% (6 Qs)",
     readTime: "8 min read",
-    summary: "Decode figurative idioms, particle-sensitive phrasal verbs, and high-frequency one-word substitutions grouped by Greek/Latin suffix and category.",
+    summary: "Read idioms figuratively, watch phrasal verb prepositions, and crack one-word clues with roots.",
     objectives: [
-      "Reject literal readings of idioms and track their core figurative metaphor.",
-      "Distinguish high-frequency phrasal verbs by particle (call off vs. put off, turn down vs. turn up).",
-      "Recall categorized one-word substitutions using etymological roots (-cide, -cracy, a-gnosis, pan-akos)."
+      "Spot and reject literal-word traps in idiom questions.",
+      "Tell similar phrasal verbs apart by their particle (e.g., call off vs. put off).",
+      "Use roots like -cide, -cracy, pan-, and a-gnosis for one-word substitutions."
     ],
     sections: [
       {
         id: "idiom-principles",
-        heading: "A. Idiom & Phrasal Verb Decoding Principles",
+        heading: "A. Idioms & Phrasal Verbs Made Simple",
         html: `
-          <ol class="rule-list">
-            <li><strong>Reject Literal Readings:</strong> Distractors in campus tests frequently paraphrase individual nouns/verbs inside the idiom (e.g., <code>burn</code>, <code>oil</code>, <code>devil</code>, <code>bullet</code>). Treat every idiom as a <strong>single figurative unit</strong>.</li>
-            <li><strong>Track the Core Image / Metaphor:</strong> Connect the figurative phrase to its origin (e.g., <em>midnight oil</em> → oil lamp used to study/work late; <em>devil's advocate</em> → historical role testing a claim by arguing against it).</li>
-            <li><strong>Phrasal Verb Particle Sensitivity:</strong> Changing the preposition completely alters the verb's meaning:
-              <ul>
-                <li><code>call off</code> = cancel | <code>put off</code> = postpone | <code>break off</code> = end abruptly | <code>cut off</code> = disconnect/sever.</li>
-                <li><code>look up</code> = search for info | <code>look into</code> = investigate | <code>look up to</code> = admire | <code>look down on</code> = despise.</li>
-                <li><code>give up</code> = quit | <code>give in</code> = yield/surrender | <code>give away</code> = donate/reveal accidentally.</li>
-                <li><code>turn down</code> = reject / lower volume | <code>turn up</code> = arrive / appear | <code>put up with</code> = tolerate.</li>
-              </ul>
-            </li>
-          </ol>
+          <ul class="rule-list">
+            <li><strong>Never read literally:</strong> Ignore options echoing words like <code>burn</code>, <code>oil</code>, or <code>devil</code>—treat the whole phrase as one image.</li>
+            <li><strong>Picture the origin:</strong> <em>Midnight oil</em> = late-night lamp (study late); <em>devil's advocate</em> = arguing against an idea to test it.</li>
+            <li><strong>Tiny word, big shift:</strong> Changing the preposition changes the whole verb meaning.</li>
+          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Verb Group</th><th>Quick Meanings</th></tr></thead>
+              <tbody>
+                <tr><td><code>call / put / break / cut</code></td><td><code>call off</code> = cancel · <code>put off</code> = postpone · <code>break off</code> = end abruptly · <code>cut off</code> = disconnect</td></tr>
+                <tr><td><code>look</code></td><td><code>look up</code> = search info · <code>look into</code> = investigate · <code>look up to</code> = admire · <code>look down on</code> = despise</td></tr>
+                <tr><td><code>give</code></td><td><code>give up</code> = quit · <code>give in</code> = surrender · <code>give away</code> = donate / leak a secret</td></tr>
+                <tr><td><code>turn / put</code></td><td><code>turn down</code> = reject · <code>turn up</code> = arrive · <code>put up with</code> = tolerate</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-note">
+            <div class="callout-title">Easy trick: Time clue</div>
+            <p style="margin:0;">See <code>until 4 p.m.</code> or <code>to next week</code>? Always <code>put off</code> (postpone). Cancelled completely? <code>call off</code>.</p>
+          </div>
         `
       },
       {
         id: "idioms-table",
-        heading: "B. High-Frequency Campus-Drive Idioms Table",
+        heading: "B. Top 15 Exam Idioms",
         html: `
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Idiom</th><th>Exact Meaning</th></tr></thead>
+              <thead><tr><th>Idiom</th><th>Plain Meaning</th></tr></thead>
               <tbody>
                 <tr><td><strong>Burn the midnight oil</strong></td><td>Work or study late into the night</td></tr>
-                <tr><td><strong>Play devil's advocate</strong></td><td>Argue the opposing view to test an idea's strength</td></tr>
-                <tr><td><strong>Bite the bullet</strong></td><td>Endure a painful/difficult task with courage</td></tr>
-                <tr><td><strong>Cut corners</strong></td><td>Do something cheaply or carelessly, sacrificing quality</td></tr>
-                <tr><td><strong>Blessing in disguise</strong></td><td>Apparent misfortune that later yields a good outcome</td></tr>
-                <tr><td><strong>Beat around the bush</strong></td><td>Avoid addressing the main point directly</td></tr>
-                <tr><td><strong>Hit the nail on the head</strong></td><td>Identify the exact cause or truth precisely</td></tr>
-                <tr><td><strong>On thin ice</strong></td><td>In a risky or precarious position</td></tr>
-                <tr><td><strong>Throw in the towel</strong></td><td>Admit defeat and give up</td></tr>
-                <tr><td><strong>Read between the lines</strong></td><td>Infer hidden or unstated meaning</td></tr>
-                <tr><td><strong>Cost an arm and a leg</strong></td><td>Be extraordinarily expensive</td></tr>
+                <tr><td><strong>Play devil's advocate</strong></td><td>Argue the other side to test an idea</td></tr>
+                <tr><td><strong>Bite the bullet</strong></td><td>Face a tough task with courage</td></tr>
+                <tr><td><strong>Cut corners</strong></td><td>Do something cheaply/carelessly</td></tr>
+                <tr><td><strong>Blessing in disguise</strong></td><td>Bad event that turns out good later</td></tr>
+                <tr><td><strong>Beat around the bush</strong></td><td>Avoid the main point</td></tr>
+                <tr><td><strong>Hit the nail on the head</strong></td><td>State the exact truth or cause</td></tr>
+                <tr><td><strong>On thin ice</strong></td><td>In a risky situation</td></tr>
+                <tr><td><strong>Throw in the towel</strong></td><td>Give up / admit defeat</td></tr>
+                <tr><td><strong>Read between the lines</strong></td><td>Spot the hidden meaning</td></tr>
+                <tr><td><strong>Cost an arm and a leg</strong></td><td>Be very expensive</td></tr>
                 <tr><td><strong>Once in a blue moon</strong></td><td>Happen very rarely</td></tr>
-                <tr><td><strong>Ball is in your court</strong></td><td>It is your turn to decide or act</td></tr>
-                <tr><td><strong>Spill the beans</strong></td><td>Reveal a secret prematurely</td></tr>
-                <tr><td><strong>Break the ice</strong></td><td>Ease tension in a new social/professional setting</td></tr>
+                <tr><td><strong>Ball is in your court</strong></td><td>Your turn to act or decide</td></tr>
+                <tr><td><strong>Spill the beans</strong></td><td>Reveal a secret too early</td></tr>
+                <tr><td><strong>Break the ice</strong></td><td>Ease tension in a new group</td></tr>
               </tbody>
             </table>
           </div>
@@ -235,55 +257,59 @@ window.VERBAL_TOPICS_4_6 = [
       },
       {
         id: "one-word-table",
-        heading: "C. One-Word Substitutions by Suffix / Category",
+        heading: "C. One-Word Substitutions by Group",
         html: `
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Category</th><th>Suffix / Root</th><th>Key Terms</th></tr></thead>
+              <thead><tr><th>Category</th><th>Key Root</th><th>Must-Know Words</th></tr></thead>
               <tbody>
                 <tr>
                   <td><strong>Belief &amp; Attitude</strong></td>
                   <td><code>a-, mis-, phil-</code></td>
-                  <td><strong>Agnostic</strong> (God unknowable), <strong>Atheist</strong> (no God exists), <strong>Altruist</strong> (selfless), <strong>Stoic</strong> (indifferent to pleasure/pain), <strong>Cynic</strong> (distrusts motives), <strong>Ascetic</strong> (self-denying), <strong>Iconoclast</strong> (attacks cherished beliefs), <strong>Misanthrope</strong> (hates humankind)</td>
+                  <td><strong>Agnostic</strong> (God unknowable) · <strong>Atheist</strong> (no God) · <strong>Altruist</strong> (selfless) · <strong>Stoic</strong> (calm in pain/pleasure) · <strong>Cynic</strong> (distrusts motives) · <strong>Ascetic</strong> (self-denying) · <strong>Iconoclast</strong> (attacks traditions) · <strong>Misanthrope</strong> (hates people)</td>
                 </tr>
                 <tr>
                   <td><strong>Killing</strong></td>
                   <td><code>-cide</code></td>
-                  <td><strong>Homicide</strong> (human), <strong>Regicide</strong> (king), <strong>Fratricide</strong> (brother), <strong>Infanticide</strong> (infant), <strong>Genocide</strong> (ethnic group)</td>
+                  <td><strong>Homicide</strong> (human) · <strong>Regicide</strong> (king) · <strong>Fratricide</strong> (brother) · <strong>Infanticide</strong> (infant) · <strong>Genocide</strong> (ethnic group)</td>
                 </tr>
                 <tr>
-                  <td><strong>Governance</strong></td>
+                  <td><strong>Rule / Gov</strong></td>
                   <td><code>-cracy / -archy</code></td>
-                  <td><strong>Autocracy</strong> (one ruler), <strong>Oligarchy</strong> (few elites), <strong>Plutocracy</strong> (wealthy), <strong>Theocracy</strong> (religious leaders), <strong>Anarchy</strong> (no government)</td>
+                  <td><strong>Autocracy</strong> (one) · <strong>Oligarchy</strong> (few elites) · <strong>Plutocracy</strong> (rich) · <strong>Theocracy</strong> (religious) · <strong>Anarchy</strong> (no ruler)</td>
                 </tr>
                 <tr>
                   <td><strong>Speech &amp; Writing</strong></td>
                   <td>—</td>
-                  <td><strong>Verbatim</strong> (word for word), <strong>Extempore / Impromptu</strong> (without preparation), <strong>Verbose</strong> (overly wordy), <strong>Laconic</strong> (using very few words), <strong>Soliloquy</strong> (speaking thoughts aloud alone), <strong>Epitaph</strong> (inscription on a tomb), <strong>Euphemism</strong> (mild substitute for harsh expression)</td>
+                  <td><strong>Verbatim</strong> (word-for-word) · <strong>Extempore</strong> (unprepared) · <strong>Verbose</strong> (wordy) · <strong>Laconic</strong> (brief) · <strong>Soliloquy</strong> (speaking alone) · <strong>Epitaph</strong> (tomb inscription) · <strong>Euphemism</strong> (polite substitute)</td>
                 </tr>
                 <tr>
-                  <td><strong>Time, Remedies &amp; Knowledge</strong></td>
+                  <td><strong>Time &amp; Remedies</strong></td>
                   <td><code>pan-, chron-, poly-</code></td>
-                  <td><strong>Panacea</strong> (cure-all), <strong>Anachronism</strong> (chronologically out of place), <strong>Polyglot</strong> (speaks many languages), <strong>Ubiquitous</strong> (found everywhere), <strong>Axiom</strong> (self-evident truth), <strong>Ephemeral</strong> (short-lived)</td>
+                  <td><strong>Panacea</strong> (cure-all) · <strong>Anachronism</strong> (wrong time period) · <strong>Polyglot</strong> (many languages) · <strong>Ubiquitous</strong> (everywhere) · <strong>Axiom</strong> (self-evident truth) · <strong>Ephemeral</strong> (short-lived)</td>
                 </tr>
               </tbody>
             </table>
+          </div>
+          <div class="callout callout-note">
+            <div class="callout-title">Remember: Root pairs</div>
+            <p style="margin:0;"><code>a-gnosis</code> (no knowledge) = <strong>Agnostic</strong> · <code>a-theos</code> (no god) = <strong>Atheist</strong> · <code>pan-akos</code> (all-cure) = <strong>Panacea</strong> · <code>ana-chronos</code> (wrong time) = <strong>Anachronism</strong>.</p>
           </div>
         `
       }
     ],
     traps: [
-      "<strong>Literal-Word Bait:</strong> Selecting an option that reuses or paraphrases the literal words in an idiom (e.g., assuming <em>devil's advocate</em> means defending evil, or <em>burn the midnight oil</em> means wasting fuel/resources).",
-      "<strong>Call off vs. Put off:</strong> Confusing <em>cancel permanently</em> (<code>call off</code>) with <em>postpone to a later time</em> (<code>put off</code>).",
-      "<strong>Look-Alike Belief Terms:</strong> Swapping <code>Agnostic</code> (unknowable) with <code>Atheist</code> (does not exist), or <code>Misanthrope</code> (hates humanity) with <code>Misogynist</code> (hates women).",
-      "<strong>Overly Broad Near-Matches:</strong> Choosing <code>Anomaly</code> (any deviation) instead of <code>Anachronism</code> (specifically a historical/time mismatch), or <code>Antidote</code> (against one poison) instead of <code>Panacea</code> (for all problems/diseases).",
-      "<strong>Double-Negative Phrasal Confusion:</strong> Confusing <code>turn down</code> (reject) with <code>turn out</code> (prove to be), or <code>bring up</code> (raise/mention) with <code>bring about</code> (cause to happen)."
+      "<strong>Literal-word bait:</strong> Reject options that reuse surface words like <em>waste oil</em> for <em>burn the midnight oil</em> or <em>evil</em> for <em>devil's advocate</em>.",
+      "<strong>Call off vs. put off:</strong> <code>call off</code> means cancel permanently, while <code>put off</code> only postpones to later.",
+      "<strong>Look-alike belief words:</strong> Don't swap <code>Agnostic</code> (unknowable) with <code>Atheist</code> (no God), or <code>Misanthrope</code> (people) with <code>Misogynist</code> (women).",
+      "<strong>Too-broad near matches:</strong> Pick the exact fit—<code>Anachronism</code> (wrong time period) over <code>Anomaly</code>, and <code>Panacea</code> (all problems) over <code>Antidote</code> (one poison).",
+      "<strong>Particle mix-ups:</strong> Watch tiny preposition shifts like <code>turn down</code> (reject) vs. <code>turn out</code> (prove to be), or <code>bring up</code> (mention) vs. <code>bring about</code> (cause)."
     ],
     shortcuts: [
-      "<strong>Literal-Trap Kill:</strong> In idiom questions, immediately discard any option containing a literal echo of the idiom's surface words (e.g., <code>resources/ignite</code> for <em>burn</em>, <code>unethical/profit</code> for <em>devil</em>).",
-      "<strong>Check the Time Anchor on Phrasal Verbs:</strong> <code>until 4:00 p.m. / to next Tuesday</code> → postpone (<code>put off</code>); <code>altogether / due to safety failure</code> → cancel (<code>call off</code>).",
-      "<strong>Etymology Split for One-Word Substitutions:</strong> Break the options into Greek/Latin parts: <code>a-gnosis</code> (no knowledge = unknowable), <code>a-theos</code> (no god), <code>pan-akos</code> (all-remedy), <code>ana-chronos</code> (against time), <code>poly-glotta</code> (many tongues).",
-      "<strong>Narrowest Exact Fit:</strong> When two one-word options sound close, pick the one that accounts for <strong>every qualifier</strong> in the prompt (e.g., <em>all diseases</em> → <code>Panacea</code>, not <code>Antidote</code>; <em>historical period</em> → <code>Anachronism</code>, not <code>Anomaly</code>)."
+      "<strong>Kill literal echoes first:</strong> In idiom questions, cross out any option containing a literal echo of the idiom's words.",
+      "<strong>Check the time anchor:</strong> A later time (<code>until 4 p.m.</code>) always calls for <code>put off</code>; permanent cancellation calls for <code>call off</code>.",
+      "<strong>Split the Greek/Latin root:</strong> Break unfamiliar one-word options apart (<code>pan-</code> = all, <code>chron-</code> = time, <code>poly-</code> = many) to spot the answer fast.",
+      "<strong>Match every prompt word:</strong> Between two close options, pick the narrower one that covers every qualifier (e.g., <em>all diseases</em> → <code>Panacea</code>)."
     ],
     questions: [
       {
@@ -395,21 +421,21 @@ window.VERBAL_TOPICS_4_6 = [
     shortTitle: "Voice & Speech",
     weight: "11% (6 Qs)",
     readTime: "10 min read",
-    summary: "Convert between Active/Passive voice without tense drift and master Direct/Indirect reported speech backshifts, SON pronoun rules, and interrogative conversions.",
+    summary: "Convert voice with zero tense drift and master reported speech backshifts, SON pronouns, and word order.",
     objectives: [
-      "Apply the exact Active ↔ Passive formula across all convertible tenses, modals, infinitives, imperatives, and Who questions.",
-      "Execute Direct ↔ Indirect speech reporting-verb tense gates, backshift tables, SON pronoun shifts, and time/place shifts.",
-      "Handle universal truth exceptions and avoid told to / interrogative word-order traps."
+      "Apply Active ↔ Passive formulas without changing tense or dropping being/been.",
+      "Use reported speech backshifts, the SON pronoun rule, and time/place shifts.",
+      "Keep universal truths present and avoid told to / question-order traps."
     ],
     sections: [
       {
         id: "active-passive",
-        heading: "A. Active ↔ Passive Voice Conversion Table",
+        heading: "A. Active ↔ Passive Voice Table",
         html: `
-          <div class="formula-box">Core formula: Object of Active → Subject of Passive + <strong>be</strong> (in the exact active tense) + <strong>V3</strong> (past participle) + <strong>by</strong> + Agent (Active Subject)</div>
+          <div class="formula-box">Object → Subject + <strong>be</strong> (same tense) + <strong>V3</strong> + <strong>by</strong> + Agent</div>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Tense / Structure</th><th>Active Formula</th><th>Passive Formula</th></tr></thead>
+              <thead><tr><th>Tense / Form</th><th>Active</th><th>Passive</th></tr></thead>
               <tbody>
                 <tr><td><strong>Simple Present</strong></td><td><code>S + V1(s/es) + O</code></td><td><code>O + is/am/are + V3 + by S</code></td></tr>
                 <tr><td><strong>Present Continuous</strong></td><td><code>S + is/am/are + V-ing + O</code></td><td><code>O + is/am/are + being + V3 + by S</code></td></tr>
@@ -422,87 +448,82 @@ window.VERBAL_TOPICS_4_6 = [
                 <tr><td><strong>Simple Modal</strong></td><td><code>S + modal + V1 + O</code></td><td><code>O + modal + be + V3 + by S</code></td></tr>
                 <tr><td><strong>Modal Perfect</strong></td><td><code>S + modal + have + V3 + O</code></td><td><code>O + modal + have + been + V3 + by S</code></td></tr>
                 <tr><td><strong>Infinitive</strong></td><td><code>to + V1</code></td><td><code>to + be + V3</code></td></tr>
-                <tr><td><strong>Imperative (Command)</strong></td><td><code>V1 + O</code></td><td><code>Let + O + be + V3</code> (or <code>You are ordered/requested to + V1</code>)</td></tr>
+                <tr><td><strong>Imperative</strong></td><td><code>V1 + O</code></td><td><code>Let + O + be + V3</code></td></tr>
                 <tr><td><strong>Who Question</strong></td><td><code>Who + V + O?</code></td><td><code>By whom + aux + O + (be/been) + V3?</code></td></tr>
               </tbody>
             </table>
           </div>
           <div class="callout callout-note">
-            <div class="callout-title">No Standard Passive Form</div>
-            <p style="margin:0;">Present Perfect Continuous, Past Perfect Continuous, Future Continuous, Future Perfect Continuous, and <strong>intransitive verbs</strong> (verbs with no direct object: <code>arrive</code>, <code>sleep</code>, <code>die</code>, <code>happen</code>, <code>occur</code>, <code>laugh</code>).</p>
+            <div class="callout-title">Easy trick: No tense drift</div>
+            <p style="margin:0;">Spot <code>-ing</code> → passive <strong>must</strong> have <code>being</code>. Spot <code>has/have/had</code> → passive <strong>must</strong> have <code>been</code>. No passive exists for Perfect Continuous tenses, Future Continuous, or intransitive verbs (<code>arrive</code>, <code>sleep</code>, <code>die</code>, <code>happen</code>, <code>laugh</code>).</p>
           </div>
         `
       },
       {
         id: "direct-indirect",
-        heading: "B. Direct ↔ Indirect (Reported) Speech Conversion Rules",
+        heading: "B. Direct ↔ Indirect Speech Rules",
         html: `
-          <ol class="rule-list">
-            <li><strong>Reporting Verb Tense Gate:</strong>
-              <ul>
-                <li><strong>Present / Future</strong> reporting verb (<code>says</code>, <code>will say</code>, <code>has said</code>) → <strong>DO NOT</strong> backshift the reported clause's tense.</li>
-                <li><strong>Past</strong> reporting verb (<code>said</code>, <code>told</code>, <code>asked</code>) → <strong>DO</strong> backshift tense, time, and place words <strong>except</strong> for universal truths, scientific laws, and timeless habits.</li>
-              </ul>
-            </li>
-            <li><strong>Tense Backshift Table (When Reporting Verb Is Past):</strong></li>
-          </ol>
+          <ul class="rule-list">
+            <li><strong>Present / Future reporting verb</strong> (<code>says</code>, <code>will say</code>) → <strong>no</strong> tense shift.</li>
+            <li><strong>Past reporting verb</strong> (<code>said</code>, <code>told</code>, <code>asked</code>) → shift tense, time, and place back (<strong>except</strong> universal truths &amp; timeless facts).</li>
+          </ul>
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Direct Speech</th><th>Indirect Speech</th></tr></thead>
+              <thead><tr><th>Direct Speech</th><th>Indirect Speech (after Past Verb)</th></tr></thead>
               <tbody>
                 <tr><td>Simple Present (<code>V1</code>)</td><td>Simple Past (<code>V2</code>)</td></tr>
                 <tr><td>Present Continuous (<code>is/am/are + V-ing</code>)</td><td>Past Continuous (<code>was/were + V-ing</code>)</td></tr>
                 <tr><td>Present Perfect (<code>has/have + V3</code>)</td><td>Past Perfect (<code>had + V3</code>)</td></tr>
-                <tr><td>Present Perfect Continuous (<code>has/have been + V-ing</code>)</td><td>Past Perfect Continuous (<code>had been + V-ing</code>)</td></tr>
+                <tr><td>Present Perfect Continuous</td><td>Past Perfect Continuous (<code>had been + V-ing</code>)</td></tr>
                 <tr><td>Simple Past (<code>V2</code>)</td><td>Past Perfect (<code>had + V3</code>)</td></tr>
                 <tr><td>Past Continuous (<code>was/were + V-ing</code>)</td><td>Past Perfect Continuous (<code>had been + V-ing</code>)</td></tr>
-                <tr><td>Past Perfect / Past Perfect Continuous</td><td>No change</td></tr>
+                <tr><td>Past Perfect / Past Perf. Continuous</td><td>No change</td></tr>
                 <tr><td><code>will / shall / can / may</code></td><td><code>would / should (or would) / could / might</code></td></tr>
-                <tr><td><code>must</code> (temporary obligation)</td><td><code>had to</code> (unchanged for logical deduction/permanent rule)</td></tr>
+                <tr><td><code>must</code> (temporary rule)</td><td><code>had to</code> (same for permanent truth/deduction)</td></tr>
               </tbody>
             </table>
           </div>
-          <ol class="rule-list" start="3">
-            <li><strong>Pronoun Shift (SON Rule):</strong>
-              <ul>
-                <li><strong>1st person</strong> (<code>I, me, my, we</code>) → changes to match the <strong>Subject</strong> of the reporting verb.</li>
-                <li><strong>2nd person</strong> (<code>you, your</code>) → changes to match the <strong>Object</strong> of the reporting verb.</li>
-                <li><strong>3rd person</strong> (<code>he, she, it, they</code>) → No change.</li>
-              </ul>
-            </li>
-            <li><strong>Time &amp; Place Expression Shifts:</strong>
-              <div class="formula-box">
-now → then | today → that day | tonight → that night
-yesterday → the previous day / the day before | tomorrow → the next day / the following day
-last week/month → the previous week/month | next week/month → the following week/month
-here → there | this → that | these → those | ago → before
-              </div>
-            </li>
-            <li><strong>Sentence-Type Connectors &amp; Word Order:</strong>
-              <ul>
-                <li><strong>Statements:</strong> <code>said to</code> → <code>told</code> (<strong>never</strong> <code>told to</code>); connector = <code>that</code>.</li>
-                <li><strong>Yes/No Questions:</strong> <code>asked / enquired</code>; connector = <code>if</code> or <code>whether</code>; convert to <strong>statement word order (<code>S + V</code>)</strong>; remove <code>?</code>.</li>
-                <li><strong>Wh-Questions:</strong> <code>asked</code>; keep the <code>wh-</code> word (<strong>NO <code>that</code></strong>); drop <code>do/does/did</code>; use <strong>statement word order (<code>S + V</code>)</strong>; remove <code>?</code>.</li>
-                <li><strong>Commands / Requests / Advice:</strong> <code>ordered / requested / advised / warned + object + to + V1</code> (negative: <code>not to + V1</code>).</li>
-              </ul>
-            </li>
-          </ol>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>SON Pronoun Rule</th><th>Matches</th><th>Time &amp; Place Shifts</th></tr></thead>
+              <tbody>
+                <tr><td><strong>1st</strong> (<code>I, me, my, we</code>)</td><td><strong>S</strong>ubject of reporting verb</td><td><code>now → then</code> · <code>today → that day</code> · <code>tonight → that night</code></td></tr>
+                <tr><td><strong>2nd</strong> (<code>you, your</code>)</td><td><strong>O</strong>bject of reporting verb</td><td><code>yesterday → the previous day</code> · <code>tomorrow → the next day</code></td></tr>
+                <tr><td><strong>3rd</strong> (<code>he, she, it, they</code>)</td><td><strong>N</strong>o change</td><td><code>last/next → previous/following</code> · <code>here → there</code> · <code>this/these → that/those</code> · <code>ago → before</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Sentence Type</th><th>Connector</th><th>Key Rule</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Statement</strong></td><td><code>that</code></td><td><code>said to</code> → <code>told</code> (never <code>told to</code>).</td></tr>
+                <tr><td><strong>Yes/No Question</strong></td><td><code>if / whether</code></td><td>Use statement order (<code>S + V</code>); drop <code>?</code>.</td></tr>
+                <tr><td><strong>Wh-Question</strong></td><td>the <code>wh-</code> word (no <code>that</code>)</td><td>Drop <code>do/does/did</code>; use statement order (<code>S + V</code>); drop <code>?</code>.</td></tr>
+                <tr><td><strong>Command / Request</strong></td><td><code>to + V1</code> / <code>not to + V1</code></td><td><code>ordered / requested / advised / warned + object</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="callout callout-note">
+            <div class="callout-title">Remember: Statement order</div>
+            <p style="margin:0;">In indirect questions, the subject always comes <strong>before</strong> the verb: <em>"why <strong>he had</strong> left"</em>, never <em>"why <strong>had he</strong> left"</em>.</p>
+          </div>
         `
       }
     ],
     traps: [
-      "<strong>Changing Tense During Voice Conversion:</strong> Voice conversion <strong>never</strong> changes tense (only adds the right <code>be</code> form: <code>is executing</code> → <code>is being executed</code>, <strong>not</strong> <code>was being executed</code> or <code>is executed</code>).",
-      "<strong>Omitting <code>being</code> or <code>been</code>:</strong> Dropping <code>being</code> in Continuous passive or <code>been</code> in Perfect / Modal Perfect passive (<code>should have flagged</code> instead of <code>should have been flagged</code>).",
-      "<strong>Keeping Question Word Order in Indirect Speech:</strong> Writing <em>\"asked why <strong>did he</strong> leave\"</em> or <em>\"asked why <strong>had he</strong> left\"</em> instead of declarative <em>\"asked why <strong>he had</strong> left\"</em>.",
-      "<strong>Adding <code>to</code> After <code>told</code>:</strong> Writing <code>told to the class</code> (incorrect; <code>said to</code> → <code>told</code>, with <strong>no <code>to</code></strong>).",
-      "<strong>Over-Backshifting Universal Truths:</strong> Changing <code>Water boils at 100°C</code> to <code>boiled</code> just because the reporting verb is <code>said</code>.",
-      "<strong>Changing Modals' Meaning:</strong> Substituting <code>must</code> for <code>should</code> (or <code>could</code> for <code>would</code>) when converting modal passive sentences."
+      "<strong>Tense drift in voice:</strong> Never change Present to Past or Simple to Perfect—only add the matching <code>be</code> form.",
+      "<strong>Missing <code>being</code> or <code>been</code>:</strong> Continuous passive needs <code>being</code>, and Perfect / Modal Perfect passive needs <code>been</code>.",
+      "<strong>Question order in indirect speech:</strong> Always flip to statement order (<code>why he had left</code>), never <code>why did he leave</code> or <code>why had he left</code>.",
+      "<strong><code>told to</code> error:</strong> <code>said to</code> becomes <code>told</code> with no preposition after it.",
+      "<strong>Shifting universal truths:</strong> Keep scientific facts in Simple Present (<code>water boils</code>, never <code>water boiled</code>).",
+      "<strong>Swapping modals:</strong> Keep the original modal (<code>should</code> stays <code>should</code>, not <code>must</code>) when converting to passive."
     ],
     shortcuts: [
-      "<strong>Continuous = <code>being</code>; Perfect = <code>been</code>:</strong> In Active → Passive, spot <code>-ing</code> → require <code>being</code> (kills any option lacking it); spot <code>has/have/had</code> → require <code>been</code> (kills any option lacking it).",
-      "<strong>Zero-Tense-Drift Check (Voice):</strong> Verify the active tense and the passive tense match 1-to-1; kill any option that shifts Present ↔ Past or Simple ↔ Perfect.",
-      "<strong>3-Word Speech Filter (Indirect Questions):</strong> In reported questions, instantly kill options containing (1) <code>that</code> before a <code>wh-</code> word, (2) <code>aux + subject</code> inversion (<code>did he</code>, <code>had he</code>), or (3) <code>told to</code>.",
-      "<strong>Split-Check Dual Clauses:</strong> In sentences mixing a universal truth with a personal promise/event, verify the fact stays in <strong>Simple Present</strong> while the event backshifts + shifts time/demonstrative words (<code>will → would</code>, <code>this → that</code>, <code>tomorrow → the next day</code>)."
+      "<strong><code>-ing</code> = <code>being</code>; <code>has/have/had</code> = <code>been</code>:</strong> Scan options for the required passive marker to eliminate wrong choices immediately.",
+      "<strong>Zero-tense-drift check:</strong> Confirm active and passive share the exact same tense and aspect before reading the rest of the sentence.",
+      "<strong>3-word indirect filter:</strong> Instantly cross out options with <code>that + wh-word</code>, <code>aux + subject</code> inversion, or <code>told to</code>.",
+      "<strong>Split-check mixed sentences:</strong> Keep the universal truth in Simple Present while shifting the personal event and time words back."
     ],
     questions: [
       {

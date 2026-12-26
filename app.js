@@ -50,8 +50,55 @@
       diffFilter: "All",
       fcDomainFilter: "All",
       fcIndex: 0,
-      fcFlipped: false
+      fcFlipped: false,
+      subtopicDone: {}, // { domainId: [subtopicId, ...] }
+      subtopicMode: "step", // "step" | "all"
+      activeSubtopic: {} // { domainId: index }
     };
+  }
+
+  function getSubtopics(topic) {
+    const items = (topic.sections || []).map((s, idx) => ({
+      id: s.id,
+      num: idx + 1,
+      shortLabel: s.heading.replace(/^[A-Z]\.\s*/, ""),
+      heading: s.heading,
+      kind: "section",
+      html: s.html
+    }));
+    items.push({
+      id: "traps-section",
+      num: items.length + 1,
+      shortLabel: "Common Mistakes",
+      heading: "⚠ Common Mistakes to Avoid",
+      kind: "traps",
+      html: `
+        <div class="callout callout-trap" style="margin:0;">
+          <div class="callout-title">⚠ Common Mistakes to Avoid</div>
+          <ul>${(topic.traps || []).map((t) => `<li>${t}</li>`).join("")}</ul>
+        </div>
+      `
+    });
+    items.push({
+      id: "shortcuts-section",
+      num: items.length + 1,
+      shortLabel: "Quick Shortcuts",
+      heading: "⚡ Quick Shortcuts & Tips",
+      kind: "shortcuts",
+      html: `
+        <div class="callout callout-shortcut" style="margin:0;">
+          <div class="callout-title">⚡ Quick Shortcuts &amp; Tips</div>
+          <ul>${(topic.shortcuts || []).map((s) => `<li>${s}</li>`).join("")}</ul>
+        </div>
+      `
+    });
+    return items;
+  }
+
+  function ensureSubtopicState() {
+    if (!state.subtopicDone || typeof state.subtopicDone !== "object") state.subtopicDone = {};
+    if (!state.activeSubtopic || typeof state.activeSubtopic !== "object") state.activeSubtopic = {};
+    if (state.subtopicMode !== "step" && state.subtopicMode !== "all") state.subtopicMode = "step";
   }
 
   function loadState() {
@@ -250,8 +297,16 @@
 
   function navigateToDomain(domainId, scrollTargetId) {
     stopMockTimer();
+    ensureSubtopicState();
     state.currentView = "domain";
     state.currentDomainId = domainId;
+    if (scrollTargetId && state.subtopicMode === "step") {
+      const topic = ALL_TOPICS.find((t) => t.id === domainId);
+      if (topic) {
+        const idx = getSubtopics(topic).findIndex((st) => st.id === scrollTargetId);
+        if (idx >= 0) state.activeSubtopic[domainId] = idx;
+      }
+    }
     saveState();
     updateNavPills();
     renderSidebar();
@@ -301,9 +356,9 @@
       </div>
 
       <div class="steps-strip">
-        <div class="step-card"><span class="step-num">1</span><div><strong>Read Visual Notes</strong><div style="font-size:12px; color:var(--text-muted);">Short rules + diagrams</div></div></div>
-        <div class="step-card"><span class="step-num">2</span><div><strong>Rate Understanding</strong><div style="font-size:12px; color:var(--text-muted);">Pick % &amp; press Submit</div></div></div>
-        <div class="step-card"><span class="step-num">3</span><div><strong>Solved Examples &amp; Accuracy</strong><div style="font-size:12px; color:var(--text-muted);">Auto-redirects to practice</div></div></div>
+        <div class="step-card"><span class="step-num">1</span><div><strong>Read Quick Notes</strong><div style="font-size:12.5px; color:var(--text-muted);">Visual cheat-sheet + 30s recall</div></div></div>
+        <div class="step-card"><span class="step-num">2</span><div><strong>Rate How Clear It Is</strong><div style="font-size:12.5px; color:var(--text-muted);">Pick 20–100% &amp; press Submit</div></div></div>
+        <div class="step-card"><span class="step-num">3</span><div><strong>Solved Examples &amp; Practice</strong><div style="font-size:12.5px; color:var(--text-muted);">Live accuracy tracking included</div></div></div>
       </div>
 
       <h2 class="section-heading">Pick a Topic (9 Domains)</h2>
@@ -315,6 +370,7 @@
         ${ALL_TOPICS.map((t) => {
           const st = computeTopicStats(t);
           const self = state.understanding[t.id];
+          const subCount = getSubtopics(t).length;
           return `
             <div class="domain-card" data-open-domain="${t.id}">
               <div class="domain-card-top">
@@ -328,7 +384,7 @@
                 <span style="font-size:11.5px; font-weight:700; color:var(--text-muted);">${st.correct}/${st.total}</span>
               </div>
               <div class="domain-card-footer">
-                <span>⏱ ${escapeHtml(t.readTime)}</span>
+                <span>${subCount} sub-topics · ${st.total} examples</span>
                 <span style="color:var(--gfg-green-dark); font-weight:700;">Open →</span>
               </div>
             </div>
@@ -350,6 +406,7 @@
   // 2. Stage 1 — Domain Learn Page (Info + Understanding Check & Auto-Redirect)
   // ==========================================================================
   function renderDomain(domainId) {
+    ensureSubtopicState();
     const topic = ALL_TOPICS.find((t) => t.id === domainId) || ALL_TOPICS[0];
     const isDone = state.completedDomains.includes(topic.id);
     const prevTopic = ALL_TOPICS.find((t) => t.id === topic.id - 1);
@@ -365,12 +422,15 @@
       { val: 100, emoji: "🏆", label: "Mastered" }
     ];
 
-    const tocItems = [
-      ...topic.sections.map((s) => ({ id: s.id, label: s.heading.split(".")[0] + ". " + s.heading.replace(/^[A-Z]\.\s*/, "") })),
-      { id: "traps-section", label: "Common Traps" },
-      { id: "shortcuts-section", label: "Shortcuts & Eliminations" },
-      { id: "understand-section", label: "Rate Understanding → Practice" }
-    ];
+    const subtopics = getSubtopics(topic);
+    const doneIds = Array.isArray(state.subtopicDone[topic.id]) ? state.subtopicDone[topic.id] : [];
+    const doneCount = subtopics.filter((sub) => doneIds.includes(sub.id)).length;
+    const subPct = subtopics.length ? Math.round((doneCount / subtopics.length) * 100) : 0;
+    const isStepMode = state.subtopicMode === "step";
+    const currentIdx = Math.min(Math.max(0, Number(state.activeSubtopic[topic.id] || 0)), Math.max(0, subtopics.length - 1));
+    const activeSub = subtopics[currentIdx];
+    const isActiveDone = activeSub && doneIds.includes(activeSub.id);
+    const isLastSub = currentIdx === subtopics.length - 1;
 
     mainEl.innerHTML = `
       <article class="article-card">
@@ -383,6 +443,7 @@
           <div class="article-meta">
             <span class="meta-chip">📘 Exam Weight: ${escapeHtml(topic.weight)}</span>
             <span class="meta-chip">⏱ ${escapeHtml(topic.readTime)}</span>
+            <span class="meta-chip">🧩 ${subtopics.length} bite-sized sub-topics</span>
             <span class="meta-chip">📝 ${topic.questions.length} Solved Examples &amp; Practice Qs</span>
             ${st.attempted ? `<span class="meta-chip" style="color:var(--gfg-green-dark);">🎯 Accuracy: ${st.accuracy}%</span>` : ""}
             <button class="btn ${isDone ? "btn-primary" : "btn-outline"} no-print" id="toggleCompleteBtn" style="padding:4px 11px; font-size:12px;">
@@ -393,6 +454,11 @@
             </button>
           </div>
         </header>
+
+        <div class="calm-note">
+          <span class="calm-note-icon" aria-hidden="true">🌿</span>
+          <span>Take your time! Everything here is split into tiny, calm pieces — stop anytime, revisit anytime, zero pressure.</span>
+        </div>
 
         <section class="objectives-box">
           <h4>What You Will Learn in This Topic</h4>
@@ -409,44 +475,111 @@
           </div>
         ` : ""}
 
-        <nav class="article-toc no-print">
-          <h4>Table of Contents</h4>
-          <div class="toc-links">
-            ${tocItems.map((item) => `<a class="toc-link" data-scroll-to="${item.id}">${escapeHtml(item.label)}</a>`).join("")}
-          </div>
-        </nav>
-
-        ${topic.sections.map((s) => `
-          <section class="section-block" id="${s.id}">
-            <h2 class="section-heading">${escapeHtml(s.heading)}</h2>
-            ${s.html}
+        ${(topic.flashcards && topic.flashcards.length) ? `
+          <section class="quick-recall-strip" aria-label="Quick Recall Strip">
+            <div class="recall-header">
+              <div>
+                <h3 class="recall-title">⚡ Quick Recall Strip</h3>
+                <span class="recall-subtitle">30-second memory cards — scan these key rules before reading details.</span>
+              </div>
+              <button type="button" class="recall-link no-print" id="openTopicFlashcardsBtn">Flip as Flashcards →</button>
+            </div>
+            <div class="recall-list">
+              ${topic.flashcards.map((fc) => {
+                const oneLineBack = String(fc.back || "").replace(/\s*\n+\s*/g, " · ");
+                return `
+                  <div class="recall-item">
+                    <span class="recall-front">${escapeHtml(fc.front)}</span>
+                    <span class="recall-arrow" aria-hidden="true">→</span>
+                    <span class="recall-back">${escapeHtml(oneLineBack)}</span>
+                  </div>
+                `;
+              }).join("")}
+            </div>
           </section>
-        `).join("")}
+        ` : ""}
 
-        <section class="section-block" id="traps-section">
-          <div class="callout callout-trap">
-            <div class="callout-title">⚠ Common Traps to Avoid</div>
-            <ul>
-              ${topic.traps.map((t) => `<li>${t}</li>`).join("")}
-            </ul>
+        <!-- Calm Sub-Topic Progress Strip & Stepper -->
+        <section class="subtopic-panel no-print" id="subtopicPanel">
+          <div class="subtopic-progress-row">
+            <div class="subtopic-progress-text">
+              <strong>${doneCount} of ${subtopics.length} sub-topics done</strong>
+              <span class="subtopic-calm-dot">•</span>
+              <span>No rush — go at your own pace!</span>
+            </div>
+            <div class="subtopic-mode-toggle" role="group" aria-label="Reading view mode">
+              <button type="button" class="subtopic-mode-btn ${isStepMode ? "active" : ""}" data-sub-mode="step">Step by Step</button>
+              <button type="button" class="subtopic-mode-btn ${!isStepMode ? "active" : ""}" data-sub-mode="all">Show All</button>
+            </div>
+          </div>
+          <div class="subtopic-progress-track">
+            <div class="subtopic-progress-fill" style="width:${subPct}%;"></div>
+          </div>
+          <div class="subtopic-pills" role="list">
+            ${subtopics.map((sub, idx) => {
+              const subIsDone = doneIds.includes(sub.id);
+              const subIsActive = isStepMode && idx === currentIdx;
+              return `
+                <button type="button" class="subtopic-pill ${subIsActive ? "active" : ""} ${subIsDone ? "done" : ""}" data-sub-idx="${idx}">
+                  <span class="subtopic-pill-badge">${subIsDone ? "✓" : idx + 1}</span>
+                  <span>${escapeHtml(sub.shortLabel)}</span>
+                </button>
+              `;
+            }).join("")}
           </div>
         </section>
 
-        <section class="section-block" id="shortcuts-section">
-          <div class="callout callout-shortcut">
-            <div class="callout-title">⚡ Shortcuts &amp; Rapid Eliminations</div>
-            <ul>
-              ${topic.shortcuts.map((s) => `<li>${s}</li>`).join("")}
-            </ul>
-          </div>
-        </section>
+        ${isStepMode && activeSub ? `
+          <section class="subtopic-focus-card" id="${activeSub.id}">
+            <div class="subtopic-focus-head">
+              <span class="subtopic-focus-kicker">Sub-topic ${currentIdx + 1} of ${subtopics.length}</span>
+              <button type="button" class="subtopic-done-btn ${isActiveDone ? "done" : ""}" data-toggle-sub="${activeSub.id}">
+                ${isActiveDone ? "✓ Marked Done" : "Mark Done"}
+              </button>
+            </div>
+            ${activeSub.kind === "section" ? `<h2 class="section-heading">${escapeHtml(activeSub.heading)}</h2>` : ""}
+            <div class="subtopic-focus-body">
+              ${activeSub.html}
+            </div>
+            <div class="subtopic-nav-row no-print">
+              <button type="button" class="btn btn-outline" id="subPrevBtn" ${currentIdx === 0 ? "disabled" : ""}>← Previous</button>
+              <button type="button" class="btn btn-primary" id="subNextBtn">
+                ${isLastSub ? "Mark Done &amp; Rate Topic ↓" : "Mark Done &amp; Next →"}
+              </button>
+            </div>
+          </section>
+        ` : `
+          ${subtopics.map((sub) => {
+            const subIsDone = doneIds.includes(sub.id);
+            return `
+              <section class="section-block" id="${sub.id}">
+                ${sub.kind === "section" ? `
+                  <div class="subtopic-all-head">
+                    <h2 class="section-heading" style="margin:0; border:none; padding:0;">${escapeHtml(sub.heading)}</h2>
+                    <button type="button" class="subtopic-done-btn no-print ${subIsDone ? "done" : ""}" data-toggle-sub="${sub.id}">
+                      ${subIsDone ? "✓ Done" : "Mark Done"}
+                    </button>
+                  </div>
+                ` : `
+                  <div class="subtopic-all-head" style="border:none; margin-bottom:8px;">
+                    <span class="subtopic-focus-kicker">Sub-topic ${sub.num} of ${subtopics.length}</span>
+                    <button type="button" class="subtopic-done-btn no-print ${subIsDone ? "done" : ""}" data-toggle-sub="${sub.id}">
+                      ${subIsDone ? "✓ Done" : "Mark Done"}
+                    </button>
+                  </div>
+                `}
+                ${sub.html}
+              </section>
+            `;
+          }).join("")}
+        `}
 
         <!-- Understanding Self-Rating & Auto-Redirect Card -->
         <section class="understand-card no-print" id="understand-section">
-          <h3 class="understand-title">Step 2: How much did you understand this topic?</h3>
+          <h3 class="understand-title">Step 2: How clear is this topic to you?</h3>
           <p class="understand-sub">
-            Select your understanding level and press <strong>Submit</strong> — we will automatically redirect you to the
-            <strong>Solved Examples &amp; Practice Page</strong> for Domain ${topic.id} tailored to your level!
+            Pick your comfort level and hit <strong>Submit</strong> — we'll take you straight to the best starting point for Topic ${topic.id}.
+            <br /><span class="understand-calm-line">Take your time. There's no wrong rating — even 20% is a great start!</span>
           </p>
 
           <div class="rating-grid" id="ratingGrid">
@@ -470,7 +603,7 @@
               ${getRatingHint(savedRating)}
             </span>
             <button class="btn btn-primary" id="submitUnderstandingBtn" style="padding:11px 22px; font-size:14.5px;">
-              Submit &amp; Go to Solved Examples →
+              ${savedRating <= 60 ? "Submit &amp; Open Solved Examples →" : "Submit &amp; Start Practice →"}
             </button>
           </div>
         </section>
@@ -487,13 +620,29 @@
     const sliderValText = document.getElementById("sliderValText");
     const hintText = document.getElementById("ratingHintText");
 
+    const submitBtnEl = document.getElementById("submitUnderstandingBtn");
+
     function syncRatingUI(val) {
       selectedPct = Number(val);
       slider.value = selectedPct;
       sliderValText.textContent = `${selectedPct}%`;
       hintText.textContent = getRatingHint(selectedPct);
+      if (submitBtnEl) {
+        submitBtnEl.textContent = selectedPct <= 60 ? "Submit & Open Solved Examples →" : "Submit & Start Practice →";
+      }
       mainEl.querySelectorAll(".rating-btn").forEach((b) => {
         b.classList.toggle("selected", Number(b.getAttribute("data-rating")) === selectedPct);
+      });
+    }
+
+    const openTopicFcBtn = document.getElementById("openTopicFlashcardsBtn");
+    if (openTopicFcBtn) {
+      openTopicFcBtn.addEventListener("click", () => {
+        state.fcDomainFilter = String(topic.id);
+        state.fcIndex = 0;
+        state.fcFlipped = false;
+        saveState();
+        navigateTo("flashcards");
       });
     }
 
@@ -532,6 +681,81 @@
       renderDomain(topic.id);
     });
 
+    mainEl.querySelectorAll("[data-sub-mode]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.subtopicMode = btn.getAttribute("data-sub-mode");
+        saveState();
+        renderDomain(topic.id);
+      });
+    });
+
+    mainEl.querySelectorAll("[data-sub-idx]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.getAttribute("data-sub-idx"));
+        if (state.subtopicMode === "step") {
+          state.activeSubtopic[topic.id] = idx;
+          saveState();
+          renderDomain(topic.id);
+          const panel = document.getElementById("subtopicPanel");
+          if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          const target = subtopics[idx] && document.getElementById(subtopics[idx].id);
+          if (target) target.scrollIntoView({ behavior: "smooth" });
+        }
+      });
+    });
+
+    mainEl.querySelectorAll("[data-toggle-sub]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const subId = btn.getAttribute("data-toggle-sub");
+        const list = Array.isArray(state.subtopicDone[topic.id]) ? [...state.subtopicDone[topic.id]] : [];
+        const exists = list.includes(subId);
+        state.subtopicDone[topic.id] = exists ? list.filter((id) => id !== subId) : [...list, subId];
+        saveState();
+        showToast(exists ? "Unmarked — take all the time you need." : "Nice! Sub-topic marked done ✓");
+        renderDomain(topic.id);
+      });
+    });
+
+    const subPrevBtn = document.getElementById("subPrevBtn");
+    if (subPrevBtn) {
+      subPrevBtn.addEventListener("click", () => {
+        if (currentIdx > 0) {
+          state.activeSubtopic[topic.id] = currentIdx - 1;
+          saveState();
+          renderDomain(topic.id);
+          const panel = document.getElementById("subtopicPanel");
+          if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    }
+
+    const subNextBtn = document.getElementById("subNextBtn");
+    if (subNextBtn) {
+      subNextBtn.addEventListener("click", () => {
+        const list = Array.isArray(state.subtopicDone[topic.id]) ? [...state.subtopicDone[topic.id]] : [];
+        if (activeSub && !list.includes(activeSub.id)) {
+          list.push(activeSub.id);
+          state.subtopicDone[topic.id] = list;
+        }
+        if (!isLastSub) {
+          state.activeSubtopic[topic.id] = currentIdx + 1;
+          saveState();
+          renderDomain(topic.id);
+          const panel = document.getElementById("subtopicPanel");
+          if (panel) panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          saveState();
+          renderDomain(topic.id);
+          showToast("All done! Rate your comfort level below whenever you're ready.");
+          setTimeout(() => {
+            const uEl = document.getElementById("understand-section");
+            if (uEl) uEl.scrollIntoView({ behavior: "smooth" });
+          }, 60);
+        }
+      });
+    }
+
     mainEl.querySelectorAll("[data-scroll-to]").forEach((link) => {
       link.addEventListener("click", () => {
         const target = document.getElementById(link.getAttribute("data-scroll-to"));
@@ -546,10 +770,10 @@
   }
 
   function getRatingHint(pct) {
-    if (pct <= 40) return "We will open step-by-step Solved Examples (Easy first) to build confidence.";
-    if (pct === 60) return "We will open Solved Examples walkthroughs, then you can switch to Practice & Solve.";
-    if (pct === 80) return "Great! We will redirect straight to Practice & Solve to verify your accuracy.";
-    return "Awesome! We will redirect to Challenge Practice to confirm 100% mastery.";
+    if (pct <= 40) return "No worries! We'll start with Easy Solved Examples so everything clicks.";
+    if (pct === 60) return "Good start! We'll open Solved Examples first, then you can try Practice.";
+    if (pct === 80) return "Nice! We'll jump straight to Practice so you can test your accuracy.";
+    return "Awesome confidence! Let's prove it in Practice and lock in 100%.";
   }
 
   // ==========================================================================
@@ -616,12 +840,12 @@
     if (selfPct && st.attempted > 0) {
       const gap = st.accuracy - selfPct;
       let msg = "";
-      if (gap >= 10) msg = `🎉 <strong>Stronger than expected!</strong> You rated yourself <strong>${selfPct}%</strong>, and your actual accuracy is <strong>${st.accuracy}%</strong> (+${gap}%).`;
-      else if (gap <= -20) msg = `⚠️ <strong>Calibration Check:</strong> You rated yourself <strong>${selfPct}%</strong>, while current accuracy is <strong>${st.accuracy}%</strong> (${gap}%). Review the <em>Solved Examples</em> tab and retry wrong questions!`;
-      else msg = `🎯 <strong>Well-Calibrated!</strong> Self-rated understanding (<strong>${selfPct}%</strong>) closely matches your actual accuracy (<strong>${st.accuracy}%</strong>).`;
+      if (gap >= 10) msg = `🎉 <strong>Even better than you thought!</strong> You rated yourself <strong>${selfPct}%</strong>, and you scored <strong>${st.accuracy}%</strong> (+${gap}%).`;
+      else if (gap <= -20) msg = `💡 <strong>Quick Check:</strong> You rated yourself <strong>${selfPct}%</strong>, and your score so far is <strong>${st.accuracy}%</strong> (${gap}%). Peek at the <em>Solved Examples</em> tab and retry any missed questions!`;
+      else msg = `🎯 <strong>Spot on!</strong> Your self-rating (<strong>${selfPct}%</strong>) matches your actual accuracy (<strong>${st.accuracy}%</strong>).`;
       calibrationHtml = `<div class="calibration-banner">${msg}</div>`;
     } else if (selfPct) {
-      calibrationHtml = `<div class="calibration-banner">You rated your understanding of this topic at <strong>${selfPct}%</strong>. Switch to <strong>Solve Practice Questions</strong> to measure your real accuracy!</div>`;
+      calibrationHtml = `<div class="calibration-banner">You rated this topic <strong>${selfPct}%</strong>. Try the <strong>Solve Practice Questions</strong> tab to see your real score!</div>`;
     }
 
     mainEl.innerHTML = `
@@ -700,7 +924,16 @@
         </div>
 
         <div id="questionsContainer">
-          ${listHtml || '<p style="color:var(--text-muted);">No items match this filter.</p>'}
+          ${listHtml || `
+            <div class="empty-state-card">
+              <div class="empty-state-emoji">${state.diffFilter === "Wrong" ? "🎉" : "🔎"}</div>
+              <div class="empty-state-title">${state.diffFilter === "Wrong" ? "No wrong answers here!" : "No questions match this filter"}</div>
+              <p class="empty-state-sub">${state.diffFilter === "Wrong"
+                ? (st.attempted > 0 ? "You got every attempted question right so far. Keep it up!" : "Try answering a few questions first — any missed ones will show up here.")
+                : "Switch back to All to see every question in this topic."}</p>
+              <button class="btn btn-outline" id="emptyResetFilterBtn">Show All Questions</button>
+            </div>
+          `}
         </div>
 
         <div class="topic-footer-nav no-print">
@@ -736,6 +969,15 @@
       });
     });
 
+    const emptyResetBtn = document.getElementById("emptyResetFilterBtn");
+    if (emptyResetBtn) {
+      emptyResetBtn.addEventListener("click", () => {
+        state.diffFilter = "All";
+        saveState();
+        renderPracticePage(topic.id);
+      });
+    }
+
     if (tab === "solve") {
       document.getElementById("revealAllBtn").addEventListener("click", () => {
         mainEl.querySelectorAll(".explanation-box").forEach((box) => box.classList.add("open"));
@@ -743,6 +985,7 @@
       document.getElementById("resetTopicBtn").addEventListener("click", () => {
         topic.questions.forEach((q) => delete state.answered[q.id]);
         saveState();
+        showToast("Answers cleared — ready for a fresh try!");
         renderPracticePage(topic.id);
       });
       bindQuestionCardEvents(topic.questions, false);
@@ -912,21 +1155,21 @@
 
         <div class="insight-grid">
           <div class="insight-card">
-            <div class="kpi-label" style="text-align:left;">Strongest Domain</div>
+            <div class="kpi-label" style="text-align:left;">Strongest Topic</div>
             <div style="font-weight:700; font-size:15px; margin-top:4px;">
-              ${strongest ? `D${strongest.topic.id}: ${escapeHtml(strongest.topic.shortTitle)} (${strongest.st.accuracy}%)` : "Start practicing to see insights"}
+              ${strongest ? `D${strongest.topic.id}: ${escapeHtml(strongest.topic.shortTitle)} (${strongest.st.accuracy}%)` : "Answer a question to see your top topic"}
             </div>
           </div>
           <div class="insight-card weak">
-            <div class="kpi-label" style="text-align:left;">Needs Most Focus</div>
+            <div class="kpi-label" style="text-align:left;">Needs Extra Practice</div>
             <div style="font-weight:700; font-size:15px; margin-top:4px;">
-              ${weakest ? `D${weakest.topic.id}: ${escapeHtml(weakest.topic.shortTitle)} (${weakest.st.accuracy}%)` : "No weak domain detected yet"}
+              ${weakest ? `D${weakest.topic.id}: ${escapeHtml(weakest.topic.shortTitle)} (${weakest.st.accuracy}%)` : "No weak spots yet — keep going!"}
             </div>
           </div>
           <div class="insight-card neutral">
-            <div class="kpi-label" style="text-align:left;">Recommended Next</div>
+            <div class="kpi-label" style="text-align:left;">Suggested Next Step</div>
             <div style="font-weight:700; font-size:15px; margin-top:4px;">
-              ${unstarted ? `Start D${unstarted.topic.id}: ${escapeHtml(unstarted.topic.shortTitle)}` : "Take the 54-Q Full Mock Exam"}
+              ${unstarted ? `Try D${unstarted.topic.id}: ${escapeHtml(unstarted.topic.shortTitle)}` : "Take the 54-Q Full Mock Exam"}
             </div>
           </div>
         </div>
@@ -979,7 +1222,7 @@
                   <td><span class="status-pill ${st.statusCls}">${st.statusLabel}</span></td>
                   <td class="no-print">
                     <button class="btn btn-outline" data-an-open="${topic.id}" style="padding:3px 9px; font-size:12px;">
-                      ${st.wrong > 0 ? "Review Wrong" : st.attempted ? "Revisit" : "Practice"}
+                      ${st.wrong > 0 ? "Fix Missed Qs" : st.attempted ? "Review" : "Start Practice"}
                     </button>
                   </td>
                 </tr>
@@ -993,11 +1236,12 @@
 
     document.getElementById("anHome").addEventListener("click", () => navigateTo("overview"));
     document.getElementById("resetAllStatsBtn").addEventListener("click", () => {
-      if (confirm("Reset all answered questions and completed domain checkmarks?")) {
+      if (confirm("Reset all answered questions and completed topic checkmarks?")) {
         state.answered = {};
         state.completedDomains = [];
         saveState();
         renderSidebar();
+        showToast("All progress reset — fresh start!");
         renderAnalyticsBoard();
       }
     });
@@ -1042,14 +1286,20 @@
               <div class="${state.fcFlipped ? "fc-back" : "fc-front"}" style="white-space:pre-line;">
                 ${escapeHtml(state.fcFlipped ? card.back : card.front)}
               </div>
-              <div class="fc-hint">${state.fcFlipped ? "Click to flip back" : "Click card to reveal answer"}</div>
+              <div class="fc-hint">${state.fcFlipped ? "Tap card to flip back" : "Tap card to reveal answer"}</div>
             </div>
             <div class="fc-controls">
               <button class="btn btn-outline" id="fcPrevBtn">← Previous</button>
               <span style="font-weight:700; color:var(--text-muted); font-size:14px;">${state.fcIndex + 1} / ${deck.length}</span>
               <button class="btn btn-primary" id="fcNextBtn">Next →</button>
             </div>
-          ` : `<p>No flashcards found.</p>`}
+          ` : `
+            <div class="empty-state-card">
+              <div class="empty-state-emoji">🗂️</div>
+              <div class="empty-state-title">No flashcards in this view</div>
+              <p class="empty-state-sub">Pick another topic above or switch back to All Flashcards.</p>
+            </div>
+          `}
         </div>
       </div>
     `;
@@ -1184,7 +1434,7 @@
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; margin-bottom:16px;">
             <div>
               <div class="domain-tag" style="margin-bottom:6px; background:${passed ? "var(--easy-bg)" : "var(--danger-bg)"}; color:${passed ? "var(--easy-text)" : "var(--danger-text)"};">
-                ${passed ? "PASS (≥ 70% Benchmark)" : "REVIEW NEEDED (< 70%)"}
+                ${passed ? "GREAT JOB! PASS (≥ 70%)" : "ALMOST THERE — REVIEW MISSED Qs (< 70%)"}
               </div>
               <div class="score-big">${pct}%</div>
               <div style="color:var(--text-muted); font-size:14px;">${correct} out of ${mock.questions.length} correct</div>
@@ -1281,7 +1531,7 @@
     });
 
     if (!hits.length) {
-      searchResults.innerHTML = `<div class="search-result-item"><div class="search-result-snippet">No matches found for "${escapeHtml(q)}"</div></div>`;
+      searchResults.innerHTML = `<div class="search-result-item"><div class="search-result-snippet">No matches for "${escapeHtml(q)}" — try a simpler word like "tense" or "article".</div></div>`;
     } else {
       searchResults.innerHTML = hits.slice(0, 10).map((h) => `
         <div class="search-result-item" data-s-domain="${h.domainId}" data-s-target="${h.target || ""}">

@@ -5,75 +5,78 @@ window.VERBAL_TOPICS_7_9 = [
     title: "Para-Jumbles (Sentence Rearrangement)",
     shortTitle: "Para-Jumbles",
     weight: "11% (6 Qs)",
-    readTime: "9 min read",
-    summary: "Identify independent opening sentences, lock mandatory-pair chains (pronoun, acronym, claim-evidence, cause-effect, contrast, chronology), and bridge S1–S6 frames.",
+    readTime: "6 min read",
+    summary: "Find the independent opener, lock one mandatory pair (pronoun, acronym, example, cause-effect, contrast, or timeline), and check S1–S6 bridges.",
     objectives: [
-      "Distinguish valid independent topic starters from sentences with dangling pronouns or connectors.",
-      "Apply all 6 mandatory-pair anchors to construct chains before sorting the entire sequence.",
-      "Identify closing sentences and validate S1–S6 fixed-frame transitions."
+      "Spot valid opening sentences and rule out dangling pronouns or connectors.",
+      "Use the 6 mandatory-pair clues to link sentences fast.",
+      "Pick the closing sentence and check both ends of S1–S6 frames."
     ],
     sections: [
       {
         id: "opening-sentence",
-        heading: "A. Identifying the Opening Sentence (Independent Topic Starter)",
+        heading: "A. How to Spot the Opening Sentence",
         html: `
-          <p>An opening sentence must be <strong>fully self-contained</strong>. Look for:</p>
+          <p>A good opener makes complete sense <strong>on its own</strong>.</p>
           <ul class="rule-list">
-            <li>Full noun introduction (not an abbreviation/acronym alone unless universally known and unmodified).</li>
-            <li>Broad context, definition, historical background, or conventional belief.</li>
+            <li>Introduces the main topic with a full noun.</li>
+            <li>Gives broad context, a definition, or a common belief.</li>
           </ul>
           <div class="callout callout-trap">
             <div class="callout-title">Never Open With</div>
             <ul>
-              <li>Dangling pronouns or demonstratives: <code>he, she, they, it, this, these, that, those, such + noun</code> (unless the referent is defined inside the same sentence).</li>
-              <li>Contrastive / continuation / conclusion connectors: <code>however, yet, but, nevertheless, moreover, furthermore, also, consequently, therefore, thus, as a result, finally</code>.</li>
-              <li>Short acronyms before the full form appears elsewhere in the set.</li>
+              <li>Pronouns or pointers with no earlier noun: <code>he, she, they, it, this, these, that, those, such + noun</code>.</li>
+              <li>Transition words: <code>however, yet, but, nevertheless, moreover, furthermore, also, therefore, consequently, thus, as a result, finally</code>.</li>
+              <li>Short acronyms before their full form appears.</li>
             </ul>
           </div>
+          <p><strong>Easy trick:</strong> If you read a sentence and ask <em>"Who?"</em> or <em>"Which one?"</em>, it cannot go first.</p>
         `
       },
       {
         id: "mandatory-pairs",
-        heading: "B. The 6 Mandatory-Pair Anchors (Build Chains Before Ordering Everything)",
+        heading: "B. The 6 Mandatory-Pair Clues",
         html: `
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Anchor Type</th><th>Signal / Clue</th><th>Direction</th></tr></thead>
+              <thead><tr><th>Pair Type</th><th>Clue Words</th><th>Order</th></tr></thead>
               <tbody>
-                <tr><td><strong>Pronoun – Antecedent</strong></td><td><code>this assumption</code>, <code>these results</code>, <code>such policies</code>, <code>they</code></td><td>Antecedent sentence → Pronoun sentence</td></tr>
-                <tr><td><strong>Full Form – Acronym</strong></td><td><code>Artificial Intelligence (AI)</code> → <code>AI</code></td><td>Full form → Acronym</td></tr>
-                <tr><td><strong>Claim – Evidence / Example</strong></td><td><code>For example</code>, <code>For instance</code>, <code>Supporting this view</code></td><td>General claim → Specific example/proof</td></tr>
-                <tr><td><strong>Cause – Effect</strong></td><td><code>Consequently</code>, <code>Therefore</code>, <code>As a result</code>, <code>Thus</code></td><td>Cause/problem → Effect/result</td></tr>
-                <tr><td><strong>Contrast / Pivot</strong></td><td><code>However</code>, <code>Yet</code>, <code>Instead</code>, <code>On the contrary</code></td><td>Baseline/benefit → Opposing view/drawback</td></tr>
-                <tr><td><strong>Process / Chronology</strong></td><td><code>First → then → After... → Finally</code>; earlier year → later year</td><td>Sequential step / chronological order</td></tr>
+                <tr><td><strong>Pronoun → Noun</strong></td><td><code>this assumption</code>, <code>these results</code>, <code>such policies</code>, <code>they</code></td><td>Noun first → Pronoun second</td></tr>
+                <tr><td><strong>Full Form → Acronym</strong></td><td><code>Artificial Intelligence (AI)</code> → <code>AI</code></td><td>Full form → Short form</td></tr>
+                <tr><td><strong>Claim → Example</strong></td><td><code>For example</code>, <code>For instance</code>, <code>Supporting this view</code></td><td>General idea → Proof/example</td></tr>
+                <tr><td><strong>Cause → Effect</strong></td><td><code>Consequently</code>, <code>Therefore</code>, <code>As a result</code>, <code>Thus</code></td><td>Reason/problem → Result</td></tr>
+                <tr><td><strong>Contrast / Pivot</strong></td><td><code>However</code>, <code>Yet</code>, <code>Instead</code>, <code>On the contrary</code></td><td>Idea A → Opposite Idea B</td></tr>
+                <tr><td><strong>Steps / Timeline</strong></td><td><code>First → then → After → Finally</code>; earlier → later year</td><td>Earliest → Latest</td></tr>
               </tbody>
             </table>
           </div>
+          <p><strong>Remember:</strong> Don't sort every sentence at once—lock <strong>one</strong> pair and cross out options that split it.</p>
         `
       },
       {
         id: "closing-sentence",
-        heading: "C. Identifying the Closing Sentence",
+        heading: "C. How to Spot the Closing Sentence",
         html: `
           <ul class="rule-list">
-            <li>Summary conclusions (<code>Ultimately</code>, <code>In conclusion</code>, <code>Therefore</code>, <code>As a result</code>).</li>
-            <li>Future-looking implications, resolutions, or recommendations.</li>
-            <li>Final chronological step (<code>Finally</code>).</li>
+            <li>Wrap-up words: <code>Ultimately</code>, <code>In conclusion</code>, <code>Therefore</code>, <code>As a result</code>.</li>
+            <li>Next steps, lessons learned, or future outlook.</li>
+            <li>Final step word: <code>Finally</code>.</li>
           </ul>
+          <p><strong>Easy trick:</strong> In S1–S6 questions, always check <strong>two</strong> bridges: <code>S1 → first sentence</code> and <code>last sentence → S6</code>.</p>
         `
       }
     ],
     traps: [
-      "<strong>Blindly Trusting the First Sentence Without Checking Referents:</strong> Starting with a sentence that sounds general (<em>\"By ordering parts strictly as needed...\"</em>) when it presupposes an earlier term (<code>just-in-time inventory</code>).",
-      "<strong>Misplaced <code>However / Yet</code> Pivots:</strong> Placing <code>However</code> after a sentence that <em>agrees</em> with it instead of the sentence it <em>contradicts</em>.",
-      "<strong>Effect Before Cause / Fix Before Problem:</strong> Placing <code>curbs this waste</code> or <code>alert fatigue</code> before the sentence defining the waste or the noisy alerts.",
-      "<strong>Ignoring Subtle Singular/Plural Pronoun Matches:</strong> <code>this fragility</code> links only to a singular/uncountable drawback (<code>exposure to disruptions</code>), whereas <code>these results</code> links to plural findings.",
-      "<strong>Broken S1–S6 Bridges:</strong> In fixed-frame para-jumbles, checking only internal pairs while forgetting that the <strong>first movable sentence</strong> must bridge from <code>S1</code> and the <strong>last</strong> must bridge into <code>S6</code>."
+      "<strong>Fake Opener:</strong> A sentence sounds general but secretly points to an earlier term (e.g., <em>\"By ordering parts as needed\"</em> needs JIT first).",
+      "<strong>Wrong Pivot Spot:</strong> <code>However</code> or <code>Yet</code> must follow the idea it disagrees with, never one that agrees.",
+      "<strong>Effect Before Cause:</strong> Putting the result (<code>alert fatigue</code>) or fix (<code>curbs this waste</code>) before the problem is introduced.",
+      "<strong>Singular vs. Plural Slip:</strong> <code>this fragility</code> needs one singular problem, while <code>these results</code> needs plural findings.",
+      "<strong>Broken S1–S6 Ends:</strong> Matching inner pairs but forgetting to connect the first sentence to <code>S1</code> and the last to <code>S6</code>."
     ],
     shortcuts: [
-      "<strong>Mandatory-Pair First (Fastest Elimination):</strong> Never try to sort all 4–5 sentences in your head at once. Find <strong>one ironclad adjacent pair</strong> (e.g., <code>Q-S</code> from <code>AI systems → These AI systems</code>), then immediately eliminate every option that splits or reverses that pair.",
-      "<strong>Bad-Opener Kill:</strong> Scan only the <strong>first letter</strong> of each option; instantly cross out any option starting with a sentence containing <code>However</code>, <code>As a result</code>, <code>this/these</code>, or <code>Finally</code>.",
-      "<strong>Two-Pass Option Validation:</strong> Once 1–2 options survive, read only the <strong>junction words</strong> (end of sentence X → start of sentence Y) to confirm smooth logical handoff."
+      "<strong>Pair-First Kill:</strong> Find one sure adjacent pair (like <code>AI systems → These AI systems</code>) and cross out every option that splits or flips it.",
+      "<strong>First-Letter Scan:</strong> Read only the first letter of each option and eliminate any that start with <code>However</code>, <code>As a result</code>, <code>this/these</code>, or <code>Finally</code>.",
+      "<strong>Edge Check:</strong> Between the last 2 options, read only the end of each sentence into the start of the next to check the flow."
     ],
     questions: [
       {
@@ -213,58 +216,65 @@ window.VERBAL_TOPICS_7_9 = [
     title: "Reading Comprehension (Main Idea, Inference, Tone)",
     shortTitle: "Reading Comprehension",
     weight: "11% (6 Qs)",
-    readTime: "10 min read",
-    summary: "Master RC question types, tone spectrum vocabulary, extreme-language sweeps, and line-back proof rules across two full campus-placement passages.",
+    readTime: "6 min read",
+    summary: "Know the 5 RC question types, read author tone from clue words, cut extreme options, and prove every inference with one exact line.",
     objectives: [
-      "Differentiate Main Idea, Inference, Tone, Detail, and Vocabulary-in-Context solving rules.",
-      "Classify author tone accurately using the 5-tier Tone Spectrum.",
-      "Eliminate extreme-language, too-narrow/too-broad, polarity-reversal, and real-world-true traps."
+      "Use the right rule for Main Idea, Inference, Tone, Detail, and Vocab questions.",
+      "Read author tone accurately using the 5-level tone list.",
+      "Cut extreme, out-of-scope, reversed, and 'sounds true' trap options."
     ],
     sections: [
       {
         id: "rc-types",
-        heading: "A. RC Question Types & Solving Rules",
+        heading: "A. The 5 RC Question Types",
         html: `
           <div class="table-wrap">
             <table>
-              <thead><tr><th>Question Type</th><th>What It Actually Asks</th><th>Non-Negotiable Rule</th></tr></thead>
+              <thead><tr><th>Question Type</th><th>What It Asks</th><th>Golden Rule</th></tr></thead>
               <tbody>
-                <tr><td><strong>Main Idea / Primary Purpose</strong></td><td>Why did the author write the <strong>entire passage</strong>?</td><td>Must synthesize <strong>all</strong> paragraphs/ideas; match the exact action verb (<em>explain, weigh, argue, critique, trace</em>).</td></tr>
-                <tr><td><strong>Inference</strong></td><td>What <strong>must be true</strong> based strictly on what is written?</td><td>Every claim must be <strong>100% logically entailed</strong> by the text — zero outside knowledge leaps.</td></tr>
-                <tr><td><strong>Tone / Attitude</strong></td><td>How does the author feel about the subject?</td><td>Watch adjectives/adverbs; separate <strong>what critics say</strong> from <strong>what the author believes</strong>.</td></tr>
-                <tr><td><strong>Detail / Fact</strong></td><td>What does the passage explicitly state?</td><td>Verify exact qualifiers (<code>some, many, often, rarely, except, only</code>).</td></tr>
-                <tr><td><strong>Vocabulary in Context</strong></td><td>What does word X mean in <em>this sentence</em>?</td><td>Substitute each option back into the line; ignore textbook definitions that break sentence logic.</td></tr>
+                <tr><td><strong>Main Idea / Purpose</strong></td><td>Why did the author write the <strong>whole</strong> passage?</td><td>Must cover <strong>all</strong> parts; match the verb (<em>explain, weigh, argue, critique</em>).</td></tr>
+                <tr><td><strong>Inference</strong></td><td>What <strong>must</strong> be true from the text?</td><td>Zero outside guesses—prove it strictly from the lines.</td></tr>
+                <tr><td><strong>Tone / Attitude</strong></td><td>How does the author feel?</td><td>Check clue adjectives; don't confuse a critic's view with the author's.</td></tr>
+                <tr><td><strong>Detail / Fact</strong></td><td>What is stated directly?</td><td>Check exact qualifiers (<code>some, many, often, rarely, only, except</code>).</td></tr>
+                <tr><td><strong>Vocab in Context</strong></td><td>What does word X mean <strong>here</strong>?</td><td>Plug each option into the sentence and test if it fits.</td></tr>
               </tbody>
             </table>
           </div>
+          <p><strong>Easy trick:</strong> For Main Idea and Tone, 80% of the answer sits in the <strong>first sentence</strong>, <strong>pivot words</strong> (<code>however, yet, instead</code>), and <strong>last sentence</strong>.</p>
         `
       },
       {
         id: "tone-spectrum",
-        heading: "B. Tone Spectrum Quick Reference",
+        heading: "B. Tone Quick Guide (5 Levels)",
         html: `
-          <ul class="rule-list">
-            <li><strong>Neutral / Objective / Balanced:</strong> <em>analytical, balanced, informative, pragmatic, measured, matter-of-fact</em></li>
-            <li><strong>Positive / Supportive:</strong> <em>laudatory, approving, optimistic, enthusiastic, appreciative</em></li>
-            <li><strong>Mildly Critical / Questioning:</strong> <em>cautious, skeptical, guarded, constructively critical, ambivalent</em></li>
-            <li><strong>Strongly Negative:</strong> <em>scathing, dismissive, acerbic, indignant, sardonic, caustic</em></li>
-            <li><strong>Personal / Emotional:</strong> <em>nostalgic, reverent, poignant, dogmatic, polemical</em></li>
-          </ul>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tone Group</th><th>Common Exam Words</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Neutral / Balanced</strong></td><td><em>analytical, balanced, informative, pragmatic, measured, matter-of-fact</em></td></tr>
+                <tr><td><strong>Positive</strong></td><td><em>laudatory, approving, optimistic, enthusiastic, appreciative</em></td></tr>
+                <tr><td><strong>Mildly Critical</strong></td><td><em>cautious, skeptical, guarded, constructively critical, ambivalent</em></td></tr>
+                <tr><td><strong>Strongly Negative</strong></td><td><em>scathing, dismissive, acerbic, indignant, sardonic, caustic</em></td></tr>
+                <tr><td><strong>Personal / Emotional</strong></td><td><em>nostalgic, reverent, poignant, dogmatic, polemical</em></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Remember:</strong> Calm, two-sided passages almost never have extreme tones like <code>scathing</code> or <code>dogmatic</code>.</p>
         `
       }
     ],
     traps: [
-      "<strong>Extreme-Language Trap:</strong> Options containing absolutes (<code>always, never, all, none, only, completely, unanimously, impossible, sole, permanently</code>) are almost always wrong unless the passage uses an equally absolute claim.",
-      "<strong>Too-Narrow / Too-Broad Main Idea:</strong> Picking a true statement that covers only <em>one</em> example (e.g., anchoring) or extrapolates far beyond the passage's domain (e.g., <em>global complete history since the 1990s</em>).",
-      "<strong>Polarity / Actor Reversal:</strong> Using exact words from the passage while attributing a critic's view to the author, or swapping cause and effect.",
-      "<strong>Real-World-True but Unsupported Trap:</strong> Selecting a claim that sounds reasonable in real life (e.g., <em>\"governments should ban promotional pricing\"</em>) even though the passage never says or implies it.",
-      "<strong>Extreme Tone Mismatch:</strong> Picking <code>scathing</code>, <code>dogmatic</code>, or <code>uncritically enthusiastic</code> for academic/analytical passages that weigh both sides calmly."
+      "<strong>Extreme Words:</strong> Options with <code>always, never, all, none, only, completely, unanimously, impossible, sole, permanently</code> are usually wrong.",
+      "<strong>Too Narrow / Too Broad:</strong> A true line that covers just one example, or stretches far beyond the passage.",
+      "<strong>Who-Said-What Flip:</strong> Using passage words while pinning a critic's opinion on the author, or swapping cause and effect.",
+      "<strong>Real-World True:</strong> Picking a sensible outside opinion that the passage never states or implies.",
+      "<strong>Over-the-Top Tone:</strong> Choosing an extreme word like <code>scathing</code> or <code>uncritically enthusiastic</code> for balanced writing."
     ],
     shortcuts: [
-      "<strong>Read the Structural Skeleton First:</strong> For any passage, pay extra attention to the <strong>first sentence</strong>, every pivot word (<code>however, yet, instead, rather than, at the same time</code>), and the <strong>final sentence</strong> — these hold 80% of Main Idea and Tone answers.",
-      "<strong>Absolute-Word Sweep:</strong> Before deep-reading options on Inference or Main Idea items, flag <code>always, never, all, sole, cannot, unanimously, permanently</code> — cross out unless explicitly proven verbatim in the text.",
-      "<strong>Line-Back Proof Rule (Inferences):</strong> Force yourself to point to the <strong>exact sentence</strong> that proves your chosen inference. If you have to say <em>\"well, probably...\"</em> using outside assumptions, discard the option.",
-      "<strong>Adjective Audit for Tone:</strong> Underline the author's evaluative words (<code>nuanced, balanced, remarkably well, subtle safeguards, not by claiming</code>). Match the <strong>intensity</strong> — calm balanced prose never yields an extreme tone adjective."
+      "<strong>Skeleton Read:</strong> Focus on the first sentence, every pivot word (<code>however, yet, instead</code>), and the final sentence first.",
+      "<strong>Extreme-Word Sweep:</strong> Quickly cross out options with <code>always, never, all, cannot, sole, permanently</code> unless the text says the same.",
+      "<strong>One-Line Proof:</strong> For inferences, point to the exact sentence that proves your choice; if you need <em>\"probably\"</em>, drop it.",
+      "<strong>Adjective Match:</strong> Match the strength of the author's describing words—mild prose gets a mild tone word."
     ],
     passages: [
       {
@@ -407,54 +417,61 @@ window.VERBAL_TOPICS_7_9 = [
     title: "Fill in the Blanks & Cloze Test",
     shortTitle: "Blanks & Cloze Test",
     weight: "11% (6 Qs)",
-    readTime: "8 min read",
-    summary: "Execute the 4-step Fill-in-the-Blanks protocol and 3-pass Cloze strategy using grammar filters, logical polarity, and formal collocations.",
+    readTime: "5 min read",
+    summary: "Use the 4-step blank check (grammar, polarity, phrasing, tighter blank first) and the 3-pass cloze method.",
     objectives: [
-      "Apply grammar/structure filters, logical connector scans, and collocation precision to single and double blanks.",
-      "Use the Tighter-Blank-First method on double-blank items.",
-      "Navigate full cloze passages using the 3-Pass strategy (Global Read → Anchor First → End-to-End Check)."
+      "Filter blanks fast by part of speech, connector direction, and natural phrasing.",
+      "Solve double blanks faster by locking the tighter blank first.",
+      "Complete cloze passages cleanly using the 3-pass method."
     ],
     sections: [
       {
         id: "fib-protocol",
-        heading: "A. The 4-Step Fill-in-the-Blanks Protocol",
+        heading: "A. 4-Step Fill-in-the-Blanks Method",
         html: `
           <ol class="rule-list">
-            <li><strong>Grammar &amp; Structure Filter:</strong> Lock down required part of speech (<code>noun, verb, adj, adv</code>), article sound (<code>a/an</code>), verb tense, and fixed preposition (<code>vulnerable to</code>, <code>deter from</code>, <code>comply with</code>).</li>
-            <li><strong>Logical Connector Scan:</strong>
+            <li><strong>Grammar Check:</strong> Match part of speech (<code>noun/verb/adj/adv</code>), article (<code>a/an</code>), tense, and preposition (<code>vulnerable to, deter from, comply with</code>).</li>
+            <li><strong>Direction Check:</strong>
               <ul>
-                <li><strong>Same-direction connectors</strong> (<code>and, since, because, therefore, similarly, indeed</code>) → matching polarity (<code>+ / +</code> or <code>− / −</code>).</li>
-                <li><strong>Pivot/contrast connectors</strong> (<code>but, yet, although, despite, however, far from, rather than</code>) → opposite polarity (<code>+ / −</code> or <code>− / +</code>).</li>
+                <li>Same direction (<code>and, since, because, therefore, indeed</code>) → same sign (<code>+ / +</code> or <code>− / −</code>).</li>
+                <li>Contrast pivot (<code>but, yet, although, despite, however, far from</code>) → opposite sign (<code>+ / −</code> or <code>− / +</code>).</li>
               </ul>
             </li>
-            <li><strong>Collocation &amp; Register Precision:</strong> Choose words that naturally pair together in formal English (<code>treat with caution</code>, <code>navigate workflows</code>, <code>stifle innovation</code>, <code>expedited patch cycle</code>, <code>does not guarantee</code>, <code>vulnerable to scams</code>).</li>
-            <li><strong>Tighter-Blank-First (Double Blanks):</strong> Solve whichever blank has the narrower grammatical or logical constraint first to eliminate 2–3 pairs instantly, then validate the partner blank.</li>
+            <li><strong>Natural Pairing (Collocation):</strong> Pick words that sound right together (<code>treat with caution, stifle innovation, vulnerable to scams</code>).</li>
+            <li><strong>Tighter Blank First (Double Blanks):</strong> Solve the blank with fewer valid choices first to cut 2–3 pairs fast, then check its partner.</li>
           </ol>
+          <p><strong>Easy trick:</strong> Cover the options and say your own simple word first—then pick the closest match.</p>
         `
       },
       {
         id: "cloze-strategy",
-        heading: "B. The 3-Pass Cloze Test Strategy",
+        heading: "B. 3-Pass Cloze Test Method",
         html: `
-          <ol class="rule-list">
-            <li><strong>Pass 1 (Global Read — 15–20 sec):</strong> Skim the entire paragraph end-to-end <strong>without choosing options</strong> to determine topic, tense anchor, and overall tone.</li>
-            <li><strong>Pass 2 (Anchor First):</strong> Fill definite grammar/collocation blanks first; those locked words narrow the context for tougher vocabulary blanks.</li>
-            <li><strong>Pass 3 (End-to-End Coherence Check):</strong> Read the completed passage aloud mentally to confirm smooth meaning, tense consistency, pronoun alignment, and zero contradictory pivots.</li>
-          </ol>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Pass</th><th>What To Do</th><th>Goal</th></tr></thead>
+              <tbody>
+                <tr><td><strong>Pass 1 (15–20s)</strong></td><td>Skim the full passage <strong>without</strong> picking answers</td><td>Catch topic, tense, and tone</td></tr>
+                <tr><td><strong>Pass 2</strong></td><td>Fill the easiest grammar/pairing blanks first</td><td>Lock clues for harder blanks</td></tr>
+                <tr><td><strong>Pass 3</strong></td><td>Re-read the filled passage silently end-to-end</td><td>Confirm flow, tense, and logic</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p><strong>Remember:</strong> Never solve a cloze blank using only 3 words beside it—check the sentence before and after.</p>
         `
       }
     ],
     traps: [
-      "<strong>Choosing a Grammatically Valid but Unidiomatic Word:</strong> Picking a dictionary synonym that violates standard collocation (e.g., <code>enforcing innovation</code> instead of <code>stifling innovation</code>, or <code>deter ... to experiment</code> instead of <code>empower ... to experiment</code>).",
-      "<strong>Missing a Subtle Negation or Pivot:</strong> Overlooking <code>does not</code>, <code>without</code>, <code>far from</code>, or <code>yet</code> and accidentally inserting the <strong>antonym</strong> of the required meaning (e.g., picking <code>immune</code> instead of <code>vulnerable</code> after <em>Without structured training</em>).",
-      "<strong>One-Blank Tunnel Vision (Double Blanks):</strong> Picking a pair solely because Blank 1 sounds great while overlooking a contradiction or grammatical mismatch in Blank 2 (e.g., <code>negligible / immediate</code>).",
-      "<strong>Ignoring Article Phonetics in Cloze / Double Blanks:</strong> Overlooking <code>a</code> vs. <code>an</code> immediately preceding the blank (note: strong campus questions deliberately ensure all options fit the article phonetically, so always verify logic too).",
-      "<strong>Local Reading in Cloze Tests:</strong> Solving a blank using only 3 neighboring words while ignoring a crucial clue one sentence earlier or later (e.g., <code>Yet</code> at the start of the sentence or threat nouns at the end)."
+      "<strong>Awkward Synonym:</strong> A word looks right in a dictionary but sounds unnatural in the phrase (e.g., <code>enforcing innovation</code> instead of <code>stifling innovation</code>).",
+      "<strong>Missed Negative Clue:</strong> Ignoring <code>does not, without, far from,</code> or <code>yet</code> and picking the exact opposite meaning.",
+      "<strong>One-Blank Bias:</strong> Choosing a double-blank pair because Blank 1 fits while Blank 2 contradicts the sentence.",
+      "<strong>Article Blindness:</strong> Skipping an <code>a</code> or <code>an</code> right before the blank (and still checking logic when all options fit).",
+      "<strong>Tunnel Vision in Cloze:</strong> Reading only neighboring words and missing a pivot like <code>Yet</code> or a threat list later in the line."
     ],
     shortcuts: [
-      "<strong>Polarity Pairing (<code>+ / −</code>) on Double Blanks:</strong> For <code>Far from [1], X actually [2]</code>, immediately tag the blanks as <strong>opposite polarity</strong> (<code>− / +</code> or <code>+ / −</code>); for <code>Since [1], lead ordered [2] to prevent a breach</code>, tag aligned urgency (<code>severe / fast</code>).",
-      "<strong>Preposition Mirror Check:</strong> Look directly after the blank in Cloze Tests: <code>______ to</code> + harmful nouns eliminates words that sound awkward or contradict the threat logic; <code>does not ______</code> + outcome pairs naturally with sufficiency verbs (<code>guarantee, ensure</code>).",
-      "<strong>Predict-Before-Peek:</strong> Cover the options, insert your own simple word (e.g., <code>\"care\"</code>, <code>\"ensure\"</code>, <code>\"exposed\"</code>), and match the option closest in meaning and collocation."
+      "<strong>Sign Tagging (<code>+ / −</code>):</strong> Mark <code>Far from [1], X actually [2]</code> as opposite signs and <code>Since [1], ordered [2]</code> as matching urgency.",
+      "<strong>Preposition Peek:</strong> Check the word right after the blank (like <code>______ to + threats</code> or <code>does not ______ + outcome</code>) to eliminate mismatches fast.",
+      "<strong>Predict First:</strong> Guess a simple word before reading choices, then match its exact meaning and tone."
     ],
     passages: [
       {
