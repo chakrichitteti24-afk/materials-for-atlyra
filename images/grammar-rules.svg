@@ -1,0 +1,30 @@
+<svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grammar Rules Visual">
+  <rect width="640" height="160" rx="16" fill="#eef7f0" stroke="#b8dfc1" stroke-width="2"/>
+  <!-- Balance Scale -->
+  <line x1="120" y1="44" x2="120" y2="126" stroke="#14284b" stroke-width="6" stroke-linecap="round"/>
+  <rect x="82" y="124" width="76" height="12" rx="6" fill="#14284b"/>
+  <line x1="54" y1="62" x2="186" y2="62" stroke="#2f8d46" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="120" cy="62" r="8" fill="#c8922a"/>
+  <rect x="34" y="80" width="48" height="24" rx="6" fill="#2f8d46"/>
+  <text x="58" y="96" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#fff">Subj</text>
+  <rect x="158" y="80" width="48" height="24" rx="6" fill="#14284b"/>
+  <text x="182" y="96" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10" font-weight="700" fill="#fff">Verb</text>
+  <!-- 3 Simple Rule Cards -->
+  <rect x="242" y="34" width="118" height="92" rx="12" fill="#ffffff" stroke="#b8dfc1" stroke-width="1.5"/>
+  <circle cx="301" cy="64" r="16" fill="#e6f5ea"/>
+  <text x="301" y="69" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" fill="#1d6f33">1</text>
+  <text x="301" y="98" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#14284b">Read Rules</text>
+  <text x="301" y="114" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10" fill="#52606d">Tables + Visuals</text>
+
+  <rect x="374" y="34" width="118" height="92" rx="12" fill="#ffffff" stroke="#b8dfc1" stroke-width="1.5"/>
+  <circle cx="433" cy="64" r="16" fill="#fff4e0"/>
+  <text x="433" y="69" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" fill="#9c5b00">2</text>
+  <text x="433" y="98" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#14284b">Rate %</text>
+  <text x="433" y="114" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10" fill="#52606d">Self-Check</text>
+
+  <rect x="506" y="34" width="114" height="92" rx="12" fill="#2f8d46"/>
+  <circle cx="563" cy="64" r="16" fill="rgba(255,255,255,0.2)"/>
+  <text x="563" y="69" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="15" font-weight="800" fill="#fff">3</text>
+  <text x="563" y="98" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">Solve</text>
+  <text x="563" y="114" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10" fill="#e6f5ea">Live Accuracy</text>
+</svg>
