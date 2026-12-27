@@ -1,0 +1,21 @@
+<svg viewBox="0 0 640 160" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Analytical Deduction Strategy Visual">
+  <rect width="640" height="160" rx="16" fill="#eef4fb" stroke="#bfd4ee" stroke-width="2"/>
+  <!-- Overlapping Venn Diagram -->
+  <circle cx="98" cy="80" r="38" fill="rgba(20,40,75,0.16)" stroke="#14284b" stroke-width="2.5"/>
+  <circle cx="140" cy="80" r="38" fill="rgba(47,141,70,0.22)" stroke="#2f8d46" stroke-width="2.5"/>
+  <text x="86" y="84" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="800" fill="#14284b">A</text>
+  <text x="119" y="84" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10" font-weight="800" fill="#1d6f33">A∩B</text>
+  <text x="152" y="84" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="800" fill="#1b6b33">B</text>
+  <!-- Connected Blocks -->
+  <rect x="220" y="48" width="110" height="64" rx="10" fill="#14284b"/>
+  <text x="275" y="76" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">ANCHOR</text>
+  <text x="275" y="94" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#cfe0f5">Definite Clues</text>
+  <text x="348" y="86" text-anchor="middle" font-size="22" font-weight="800" fill="#2f8d46">→</text>
+  <rect x="366" y="48" width="110" height="64" rx="10" fill="#2f8d46"/>
+  <text x="421" y="76" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">ELIMINATE</text>
+  <text x="421" y="94" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#e6f5ea">Kill Traps</text>
+  <text x="494" y="86" text-anchor="middle" font-size="22" font-weight="800" fill="#2f8d46">→</text>
+  <rect x="512" y="48" width="94" height="64" rx="10" fill="#c8922a"/>
+  <text x="559" y="76" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">VERIFY ✓</text>
+  <text x="559" y="94" text-anchor="middle" font-family="Segoe UI,Arial,sans-serif" font-size="10.5" fill="#fff8e6">Every Clue</text>
+</svg>
