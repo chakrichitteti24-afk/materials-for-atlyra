@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Quantitative Aptitude — Official-Style Certification &amp; Placement Study Guide</title>
+<style>
+  @page {
+    size: A4;
+    margin: 16mm 14mm 17mm 14mm;
+    @top-left { content: "QUANTITATIVE APTITUDE OFFICIAL STUDY GUIDE"; font-family: "Segoe UI", Arial, sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: 0.7px; color: #5b6b7c; border-bottom: 0.5pt solid #d0d8e0; padding-bottom: 3pt; }
+    @top-right { content: "GfG × ISC2 EDITION"; font-family: "Segoe UI", Arial, sans-serif; font-size: 7.5pt; font-weight: 700; letter-spacing: 0.7px; color: #1d6f33; border-bottom: 0.5pt solid #d0d8e0; padding-bottom: 3pt; }
+    @bottom-left { content: "Campus Placement & Aptitude Certification Prep"; font-family: "Segoe UI", Arial, sans-serif; font-size: 7.5pt; color: #6b7b8c; }
+    @bottom-right { content: "Page " counter(page) " of " counter(pages); font-family: "Segoe UI", Arial, sans-serif; font-size: 7.5pt; font-weight: 600; color: #0b2545; }
+  }
+  @page :first { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-left { content: none; } @bottom-right { content: none; } }
+  :root { --navy:#0b2545; --navy-mid:#1a3d6d; --gfg-green:#2f8d46; --gfg-dark:#1d6f33; --gfg-tint:#eef7f0; --gfg-border:#b6dec0; --gold:#c68e22; --gold-tint:#fdf6e6; --red:#b42318; --red-tint:#fef3f2; --red-border:#f4c7c3; --slate:#24303c; --muted:#546373; --line:#d4dde5; --bg-soft:#f5f7f9; }
+  * { box-sizing: border-box; }
+  body { margin:0; font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif; color:var(--slate); font-size:10pt; line-height:1.52; background:#e9edf1; }
+  .book-container { max-width:210mm; margin:0 auto; background:#fff; box-shadow:0 6px 28px rgba(11,37,69,.14); }
+  @media print { body{background:#fff;font-size:9.3pt;} .book-container{max-width:none;box-shadow:none;} .no-print{display:none!important;} }
+  .page-break { page-break-before:always; break-before:page; }
+  .avoid-break { break-inside:avoid; page-break-inside:avoid; }
+  .screen-bar { position:sticky; top:0; z-index:50; background:var(--navy); color:#fff; padding:10px 22px; display:flex; justify-content:space-between; align-items:center; font-size:13px; }
+  .screen-bar button { background:var(--gfg-green); color:#fff; border:none; padding:7px 14px; border-radius:5px; font-weight:600; cursor:pointer; }
+  .cover-page { min-height:296mm; background:linear-gradient(155deg,#07192f 0%,#0b2545 52%,#14543d 100%); color:#fff; padding:36mm 22mm 24mm; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; }
+  .cover-accent-bar { position:absolute; top:0; left:0; right:0; height:10mm; background:linear-gradient(90deg,#2f8d46 0%,#52b76b 60%,#c68e22 100%); }
+  .cover-kicker { display:inline-block; border:1px solid rgba(255,255,255,.4); background:rgba(255,255,255,.1); padding:6px 14px; border-radius:4px; font-size:9.5pt; font-weight:700; letter-spacing:1.8px; text-transform:uppercase; margin-bottom:18px; }
+  .cover-title { font-size:36pt; font-weight:800; line-height:1.08; margin:0 0 12px; }
+  .cover-subtitle { font-size:14.5pt; color:#d6e4f0; margin:0 0 28px; max-width:520px; line-height:1.4; }
+  .cover-rule { width:84px; height:4px; background:#52b76b; margin-bottom:24px; }
+  .cover-features { display:grid; grid-template-columns:1fr 1fr; gap:12px 24px; max-width:540px; }
+  .cover-feat { background:rgba(255,255,255,.08); border-left:3px solid #52b76b; padding:10px 14px; font-size:9.8pt; }
+  .cover-feat strong { display:block; color:#fff; font-size:10.5pt; }
+  .cover-feat span { color:#c7d6e5; font-size:8.8pt; }
+  .cover-footer { border-top:1px solid rgba(255,255,255,.22); padding-top:16px; display:flex; justify-content:space-between; font-size:9pt; color:#c5d5e4; }
+  .cover-edition { font-weight:700; color:#fff; font-size:10.5pt; }
+  .inner-pad { padding:14mm 15mm; }
+  @media print { .inner-pad{padding:0;} }
+  .front-heading { color:var(--navy); font-size:20pt; font-weight:800; border-bottom:3px solid var(--gfg-green); padding-bottom:6px; margin:0 0 14px; }
+  .toc-item { display:flex; justify-content:space-between; padding:6px 0; border-bottom:1px dotted #c4d0db; font-size:9.6pt; }
+  .toc-item a { color:var(--navy); text-decoration:none; font-weight:600; }
+  .toc-meta { font-size:8.3pt; color:var(--muted); }
+  .domain-opener { background:linear-gradient(135deg,#0b2545 0%,#164838 100%); color:#fff; padding:16px 20px; border-radius:6px; border-left:6px solid #52b76b; margin-bottom:14px; break-inside:avoid; }
+  .domain-kicker { font-size:8pt; font-weight:700; letter-spacing:1.4px; text-transform:uppercase; color:#9be0ab; margin-bottom:4px; }
+  .domain-title { margin:0 0 6px; font-size:18.5pt; font-weight:800; }
+  .domain-summary { margin:0; font-size:9.4pt; color:#dbe7f2; }
+  .objectives-panel { background:#f0f5fa; border:1px solid #c4d6e8; border-top:3px solid var(--navy); border-radius:4px; padding:11px 15px; margin-bottom:14px; break-inside:avoid; }
+  .panel-label { font-size:8pt; font-weight:800; letter-spacing:.9px; color:var(--navy); margin-bottom:6px; }
+  .objectives-panel ul { margin:0; padding:0; list-style:none; }
+  .objectives-panel li { margin-bottom:3.5px; font-size:9.2pt; }
+  .obj-check { color:var(--gfg-dark); font-weight:800; margin-right:5px; }
+  .sec-h2 { font-size:12.5pt; font-weight:700; color:var(--navy); border-bottom:2px solid var(--gfg-tint); padding-bottom:4px; margin:16px 0 8px; page-break-after:avoid; }
+  code { font-family:"Cascadia Code",Consolas,monospace; font-size:8.5pt; background:var(--gfg-tint); color:var(--gfg-dark); padding:1px 4px; border-radius:3px; font-weight:600; }
+  .formula-box { background:#f3f7f4; border-left:4px solid var(--gfg-green); padding:8px 12px; font-family:"Cascadia Code",Consolas,monospace; font-size:8.3pt; white-space:pre-wrap; margin:8px 0 11px; break-inside:avoid; }
+  .table-wrap { margin:8px 0 12px; }
+  table { width:100%; border-collapse:collapse; font-size:8.4pt; }
+  th { background:var(--navy); color:#fff; text-align:left; padding:5px 7px; font-weight:700; border:0.5pt solid var(--navy); }
+  td { padding:4.5px 7px; border:0.5pt solid var(--line); vertical-align:top; }
+  tbody tr:nth-child(even) { background:#f8fafb; }
+  tr { break-inside:avoid; }
+  .callout-box { border-radius:4px; padding:10px 14px; margin:11px 0; break-inside:avoid; font-size:9pt; }
+  .callout-head { font-weight:800; font-size:9pt; margin-bottom:5px; }
+  .callout-box ul { margin:0; padding-left:18px; }
+  .callout-trap { background:var(--red-tint); border:1px solid var(--red-border); border-left:4px solid var(--red); }
+  .callout-trap .callout-head { color:var(--red); }
+  .callout-essentials { background:var(--gfg-tint); border:1px solid var(--gfg-border); border-left:4px solid var(--gfg-green); }
+  .callout-essentials .callout-head { color:var(--gfg-dark); }
+  .callout-note { background:var(--gold-tint); border:1px solid #ecd194; border-left:4px solid var(--gold); padding:9px 12px; margin:12px 0; font-size:8.9pt; break-inside:avoid; }
+  .callout-title { font-weight:800; color:#8a5e0d; margin-bottom:3px; }
+  .rule-list { margin:6px 0 10px; padding-left:18px; }
+  .rule-list li { margin-bottom:4px; }
+  .passage-box { background:#f4f7fa; border:1px solid #c9d6e3; border-left:4px solid var(--navy-mid); padding:10px 14px; margin:10px 0; font-size:8.6pt; break-inside:avoid; }
+  .passage-label { font-size:7.9pt; font-weight:800; text-transform:uppercase; color:var(--navy); margin-bottom:6px; }
+  .review-q { display:flex; gap:8px; padding:7px 0; border-bottom:0.5pt solid #dce4ec; break-inside:avoid; }
+  .review-q-head { min-width:24px; text-align:right; display:flex; flex-direction:column; align-items:flex-end; gap:3px; }
+  .review-q-body { flex:1; }
+  .q-stem { margin:0 0 4px; font-weight:500; font-size:9.1pt; }
+  .q-opts { display:grid; grid-template-columns:1fr 1fr; gap:3px 12px; font-size:8.7pt; }
+  .opt-key { font-weight:700; color:var(--navy); margin-right:3px; }
+  .diff-pill { font-size:6.4pt; font-weight:800; text-transform:uppercase; padding:1px 4px; border-radius:3px; white-space:nowrap; }
+  .diff-easy { background:#e3f5e7; color:#176632; }
+  .diff-med { background:#fff3db; color:#9a5a00; }
+  .diff-hard { background:#fde8e8; color:#a11a1a; }
+  .note-muted { font-size:8.5pt; color:var(--muted); font-style:italic; margin:0 0 8px; }
+  .ans-domain-head { background:var(--navy); color:#fff; padding:6px 12px; border-radius:4px; font-size:10.5pt; margin:14px 0 7px; page-break-after:avoid; }
+  .ans-card { border:0.5pt solid var(--line); border-left:3.5px solid var(--gfg-green); padding:7px 11px; margin-bottom:7px; border-radius:3px; font-size:8.4pt; break-inside:avoid; }
+  .ans-head { display:flex; justify-content:space-between; align-items:center; margin-bottom:2px; }
+  .ans-badge { display:inline-block; background:var(--gfg-green); color:#fff; padding:0 6px; border-radius:3px; font-weight:800; }
+  .ans-option-text { margin:2px 0 3px; color:var(--navy); }
+  .ans-sol { margin:0 0 3px; }
+  .ans-dist { margin:2px 0 3px; padding-left:16px; color:#405060; }
+  .ans-tip { background:var(--gfg-tint); padding:4px 8px; border-radius:3px; font-size:8.2pt; color:var(--gfg-dark); }
+</style>
+</head>
+<body>
+<div class="book-container" id="bookRoot"></div>
+<script src="data-topics-1-3.js"></script>
+<script src="data-topics-4-6.js"></script>
+<script src="data-topics-7-9.js"></script>
+<script src="data-topics-10-12.js"></script>
+<script src="data-topics-13-14.js"></script>
+<script>
+(function () {
+  const ALL_TOPICS = [
+    ...(window.QA_TOPICS_1_3 || []),
+    ...(window.QA_TOPICS_4_6 || []),
+    ...(window.QA_TOPICS_7_9 || []),
+    ...(window.QA_TOPICS_10_12 || []),
+    ...(window.QA_TOPICS_13_14 || [])
+  ];
+  const TOTAL_QS = ALL_TOPICS.reduce((s, t) => s + (t.questions || []).length, 0);
+  const esc = (s) => String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  const dCls = (d) => d === "Easy" ? "diff-easy" : d === "Medium" ? "diff-med" : "diff-hard";
+
+  function renderChapter(topic) {
+    const pMap = {}; (topic.passages || []).forEach(p => pMap[p.id] = p);
+    const shown = {};
+    const qsHtml = topic.questions.map((q, i) => {
+      let pHtml = "";
+      if (q.passageId && pMap[q.passageId] && !shown[q.passageId]) {
+        shown[q.passageId] = true;
+        pHtml = `<div class="passage-box"><div class="passage-label">${esc(pMap[q.passageId].label)}</div><div>${pMap[q.passageId].text}</div></div>`;
+      }
+      const optsHtml = Object.keys(q.options).map(k => `<div class="q-opt"><span class="opt-key">${k}.</span> ${esc(q.options[k])}</div>`).join("");
+      return `${pHtml}<div class="review-q"><div class="review-q-head"><strong>${i+1}.</strong><span class="diff-pill ${dCls(q.difficulty)}">${esc(q.difficulty)}</span></div><div class="review-q-body"><p class="q-stem">${esc(q.prompt)}</p><div class="q-opts">${optsHtml}</div></div></div>`;
+    }).join("");
+    const termsHtml = (topic.flashcards || []).map(fc => `<tr><td><strong>${esc(fc.front)}</strong></td><td style="white-space:pre-line;">${esc(fc.back)}</td></tr>`).join("");
+    return `
+      <section class="chapter page-break" id="domain-${topic.id}">
+        <div class="domain-opener">
+          <div class="domain-kicker">DOMAIN ${topic.id} OF ${ALL_TOPICS.length} &nbsp;|&nbsp; EXAM WEIGHT: ${esc(topic.weight)}</div>
+          <h1 class="domain-title">${esc(topic.title)}</h1>
+          <p class="domain-summary">${esc(topic.summary)}</p>
+        </div>
+        <div class="objectives-panel">
+          <div class="panel-label">THE EXAM OBJECTIVES COVERED IN THIS DOMAIN</div>
+          <ul>${topic.objectives.map(o => `<li><span class="obj-check">✓</span> ${esc(o)}</li>`).join("")}</ul>
+        </div>
+        ${topic.sections.map(s => `<div class="book-section"><h2 class="sec-h2">${esc(s.heading)}</h2>${s.html}</div>`).join("")}
+        <div class="callout-box callout-trap"><div class="callout-head">⚠ EXAM TRAP ALERT — Common Pitfalls to Watch For</div><ul>${topic.traps.map(t => `<li>${t}</li>`).join("")}</ul></div>
+        <div class="callout-box callout-essentials"><div class="callout-head">★ EXAM ESSENTIALS — Shortcuts &amp; Rapid Eliminations</div><ul>${topic.shortcuts.map(s => `<li>${s}</li>`).join("")}</ul></div>
+        <div class="book-section avoid-break"><h2 class="sec-h2">Domain ${topic.id} Quick-Recall Glossary</h2><div class="table-wrap"><table><thead><tr><th style="width:34%;">Formula / Concept</th><th>Exam-Ready Definition</th></tr></thead><tbody>${termsHtml}</tbody></table></div></div>
+        <div class="book-section"><h2 class="sec-h2">Domain ${topic.id} Review Questions</h2><p class="note-muted">Complete these ${topic.questions.length} graded questions without peeking. Full rationales are in <strong>Appendix A</strong>.</p>${qsHtml}</div>
+      </section>`;
+  }
+
+  const answerKeyHtml = ALL_TOPICS.map(t => `
+    <div class="answer-domain">
+      <h3 class="ans-domain-head">Domain ${t.id}: ${esc(t.title)}</h3>
+      ${t.questions.map((q, i) => `
+        <div class="ans-card">
+          <div class="ans-head"><span><strong>Q${i+1}.</strong> Correct Answer: <span class="ans-badge">${q.correct}</span></span><span class="diff-pill ${dCls(q.difficulty)}">${esc(q.difficulty)}</span></div>
+          <p class="ans-option-text"><strong>${q.correct})</strong> ${esc(q.options[q.correct])}</p>
+          <p class="ans-sol" style="white-space:pre-line;"><strong>Rationale:</strong> ${esc(q.solution)}</p>
+          <ul class="ans-dist">${(q.distractors||[]).map(d => `<li>${esc(d)}</li>`).join("")}</ul>
+          <div class="ans-tip"><strong>Elimination Shortcut:</strong> ${esc(q.tip)}</div>
+        </div>`).join("")}
+    </div>`).join("");
+
+  document.getElementById("bookRoot").innerHTML = `
+    <div class="screen-bar no-print">
+      <span><strong>Quantitative Aptitude Official-Style Study Guide</strong> (ISC2 Textbook Format • A4 Print-Ready)</span>
+      <button onclick="window.print()">Print / Save as PDF</button>
+    </div>
+    <section class="cover-page">
+      <div class="cover-accent-bar"></div>
+      <div>
+        <div class="cover-kicker">Official-Style Certification &amp; Placement Study Guide</div>
+        <h1 class="cover-title">Quantitative Aptitude<br/>Study Guide</h1>
+        <div class="cover-rule"></div>
+        <p class="cover-subtitle">A structured, domain-by-domain preparation manual modeled after the <strong>ISC2 Official Study Guide</strong> with crisp <strong>GeeksforGeeks</strong>-style formulas, reference tables, trap alerts, and ${TOTAL_QS} graded exam questions.</p>
+        <div class="cover-features">
+          <div class="cover-feat"><strong>${ALL_TOPICS.length} Official Exam Domains</strong><span>Objectives-mapped syllabus &amp; blueprint weights</span></div>
+          <div class="cover-feat"><strong>${TOTAL_QS} Graded Review Questions</strong><span>Separated Answer Key &amp; distractor rationales</span></div>
+          <div class="cover-feat"><strong>Exam Trap Alerts &amp; Essentials</strong><span>Rapid elimination rules for timed assessments</span></div>
+          <div class="cover-feat"><strong>Master Cheat Sheet Appendix</strong><span>One-page formula, ratio &amp; shortcut summary</span></div>
+        </div>
+      </div>
+      <div class="cover-footer">
+        <div><div class="cover-edition">2026 EDITION &nbsp;|&nbsp; SELF-STUDY TEXTBOOK</div><div>Complete 54-Page Source Converted to Structured Study Format</div></div>
+        <div style="text-align:right;"><div style="font-weight:700; color:#9be0ab;">${ALL_TOPICS.length} Domains • ${TOTAL_QS} Questions</div><div>Ready for A4 Print / PDF Export</div></div>
+      </div>
+    </section>
+    <div class="inner-pad">
+      <section class="page-break">
+        <h1 class="front-heading">Table of Contents</h1>
+        <div class="toc-item"><a href="#blueprint">Introduction &amp; Exam Blueprint</a><span class="toc-meta">Domain Weights &amp; Study Plan</span></div>
+        ${ALL_TOPICS.map(t => `<div class="toc-item"><a href="#domain-${t.id}">Domain ${t.id}: ${esc(t.title)}</a><span class="toc-meta">${esc(t.weight)} • ${esc(t.readTime)}</span></div>`).join("")}
+        <div class="toc-item"><a href="#appendix-a">Appendix A: Official Answer Key &amp; Detailed Explanations</a><span class="toc-meta">All ${TOTAL_QS} Questions</span></div>
+        <div class="toc-item"><a href="#appendix-b">Appendix B: Master One-Page Cheat Sheet</a><span class="toc-meta">Rapid Pre-Exam Review</span></div>
+      </section>
+      <section id="blueprint" class="page-break">
+        <h1 class="front-heading">Introduction &amp; Exam Blueprint</h1>
+        <div class="table-wrap"><table><thead><tr><th>Domain</th><th>Topic Area</th><th>Weight</th><th>Questions</th><th>Recommended Time</th></tr></thead><tbody>
+          ${ALL_TOPICS.map(t => `<tr><td><strong>Domain ${t.id}</strong></td><td>${esc(t.title)}</td><td>${esc(t.weight.split(" ")[0])}</td><td>${t.questions.length} Qs</td><td>${esc(t.readTime)}</td></tr>`).join("")}
+          <tr style="background:#eef7f0; font-weight:700;"><td colspan="2">Total Blueprint Coverage</td><td>100%</td><td>${TOTAL_QS} Qs</td><td>~122 min read</td></tr>
+        </tbody></table></div>
+        <div class="callout-box callout-essentials"><div class="callout-head">★ HOW TO USE THIS STUDY GUIDE EFFECTIVELY</div><ul>
+          <li><strong>Step 1:</strong> Review the <em>Exam Objectives</em> panel at the start of each domain.</li>
+          <li><strong>Step 2:</strong> Drill the formula boxes, fraction tables, and shortcut anchors before attempting questions.</li>
+          <li><strong>Step 3:</strong> Solve the end-of-domain <em>Review Questions</em> under timed conditions (~1 minute per question).</li>
+          <li><strong>Step 4:</strong> Check <strong>Appendix A</strong> to review every distractor trap and rapid elimination shortcut.</li>
+        </ul></div>
+      </section>
+      ${ALL_TOPICS.map(renderChapter).join("")}
+      <section id="appendix-a" class="chapter page-break">
+        <div class="domain-opener"><div class="domain-kicker">APPENDIX A &nbsp;|&nbsp; COMPLETE RATIONALES</div><h1 class="domain-title">Official Answer Key &amp; Detailed Explanations</h1><p class="domain-summary">Step-by-step solutions, distractor elimination breakdowns, and rapid shortcuts for all ${TOTAL_QS} domain review questions.</p></div>
+        ${answerKeyHtml}
+      </section>
+      <section id="appendix-b" class="chapter page-break">
+        <div class="domain-opener"><div class="domain-kicker">APPENDIX B &nbsp;|&nbsp; PRE-EXAM RAPID REVIEW</div><h1 class="domain-title">Master One-Page Cheat Sheet</h1><p class="domain-summary">High-yield formula and shortcut summary across all ${ALL_TOPICS.length} Quantitative Aptitude domains.</p></div>
+        <div class="table-wrap"><table><thead><tr><th style="width:24%;">Domain</th><th style="width:38%;">#1 Core Formula</th><th>Fastest Shortcut</th></tr></thead><tbody>
+          <tr><td><strong>D1. Number System</strong></td><td>Coprime splits (<code>72=8×9</code>); <code>A×B=HCF×LCM</code>; cyclicity 1/2/4.</td><td>Check 8 first; divide last 2 digits of exp by 4.</td></tr>
+          <tr><td><strong>D2. Percentages</strong></td><td>Base shift <code>x/(100±x)</code>; <code>a+b+ab/100</code>.</td><td>Chain remaining fractions; <code>(p2−p1)% = fail+surplus</code>.</td></tr>
+          <tr><td><strong>D3. Ratio &amp; Alligation</strong></td><td><code>(D−M):(M−C)</code>; Pure = <code>V(1−x/V)ⁿ</code>.</td><td>Inverted-N ratio; LCM-clear vessel fractions.</td></tr>
+          <tr><td><strong>D4. Averages</strong></td><td>Inclusion <code>A+(n+1)d</code>; Replacement <code>+nd</code>.</td><td>Deviation method; batting new avg = <code>Score−(k−1)d</code>.</td></tr>
+          <tr><td><strong>D5. Profit &amp; Loss</strong></td><td><code>m−d−md/100</code>; equal SP loss <code>x²/100%</code>.</td><td>Dealer: <code>MarkupFactor × (Claimed/Actual) − 1</code>.</td></tr>
+          <tr><td><strong>D6. SI &amp; CI</strong></td><td>2-yr <code>P(R/100)²</code>; 3-yr <code>×(3+R/100)</code>.</td><td>10%: 21% (2yr), 33.1% (3yr); 4% install = 676×.</td></tr>
+          <tr><td><strong>D7. Time &amp; Work</strong></td><td><code>(M₁D₁H₁)/W₁ = (M₂D₂H₂)/W₂</code>.</td><td>Both <code>ab/(a+b)</code>; Ghost work adds <code>r×d</code>.</td></tr>
+          <tr><td><strong>D8. TSD &amp; Boats</strong></td><td><code>2ab/(a+b)</code>; <code>B=(D+U)/2, S=(D−U)/2</code>.</td><td><code>54↔15, 72↔20, 108↔30</code>; <code>(P₂−P₁)/(t₂−t₁)</code>.</td></tr>
+          <tr><td><strong>D9. P&amp;C</strong></td><td>Bundle <code>(m+1)!k!</code>; Gap <code>m!P(m+1,k)</code>.</td><td>3-digit even with 0 = Total − Odd (1 case!).</td></tr>
+          <tr><td><strong>D10. Probability</strong></td><td><code>P(A∪B)=P(A)+P(B)−P(A∩B)</code>; <code>1−Π(1−pᵢ)</code>.</td><td>Bayes 1,000-item count table; use <code>C/C</code>.</td></tr>
+          <tr><td><strong>D11. Ages &amp; Partner.</strong></td><td>Sum shift <code>±nk</code>; Profit = <code>Σ(C×T)</code>.</td><td>Equal Δu = elapsed yrs; divide month lengths by GCD.</td></tr>
+          <tr><td><strong>D12. Algebra</strong></td><td><code>α+β=−b/a, αβ=c/a</code>; <code>D=b²−4ac</code>.</td><td><code>x+1/x=k ⇒ x³+1/x³ = k³−3k</code>.</td></tr>
+          <tr><td><strong>D13. Mensuration</strong></td><td>Path <code>2w(l+b+2w)</code>; Recast <code>n=4R³/r²h</code>.</td><td>Circle <code>r=7↔C=44↔A=154</code>; scale <code>f_r²×f_h</code>.</td></tr>
+          <tr><td><strong>D14. Data Interp.</strong></td><td><code>1%=3.6°</code>; <code>New Angle=(New/New Tot)×360°</code>.</td><td>Subtract % before multiplying; track deltas only.</td></tr>
+        </tbody></table></div>
+      </section>
+    </div>`;
+})();
+</script>
+</body>
+</html>
